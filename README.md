@@ -4,21 +4,24 @@
 
 **Image Metaphor Understanding and Reasoning with End-to-End Visual Reinforcement Learning**
 
+[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-50469B.svg)](https://openreview.net/forum?id=O2ZUx1KvnA)
 [![arXiv](https://img.shields.io/badge/arXiv-2602.10575-b31b1b.svg)](https://arxiv.org/abs/2602.10575)
 [![HuggingFace Models](https://img.shields.io/badge/🤗%20HuggingFace-Models-yellow)](https://huggingface.co/collections/MING-ZCH/metaphorstar)
 [![Dataset](https://img.shields.io/badge/🤗%20HuggingFace-Dataset-green)](https://huggingface.co/collections/MING-ZCH/metaphorstar)
 [![Benchmark](https://img.shields.io/badge/🤗%20HuggingFace-Benchmark-orange)](https://huggingface.co/collections/MING-ZCH/metaphorstar)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-[Paper](https://arxiv.org/abs/2602.10575) | [Models](https://huggingface.co/collections/MING-ZCH/metaphorstar) | [Dataset](https://huggingface.co/collections/MING-ZCH/metaphorstar) | [Benchmark](https://huggingface.co/collections/MING-ZCH/metaphorstar)
+[Project page](https://metaphorstar.github.io/) | [Paper](https://arxiv.org/abs/2602.10575) | [Code](https://github.com/MING-ZCH/MetaphorStar) | [Models](https://huggingface.co/collections/MING-ZCH/metaphorstar) | [Dataset](https://huggingface.co/collections/MING-ZCH/metaphorstar) | [Benchmark](https://huggingface.co/collections/MING-ZCH/metaphorstar)
 
 </div>
 
 ---
 
-## 🔥News
-<!-- - **[Feb. 2026]**: Our paper has released on [arXiv](https://arxiv.org/abs/2505.17019) , check it out! -->
-- **[Jan. 2026]**: Our code and dataset have been released!
+## 🔥 News
+
+- **[Dec. 2026]** [MetaphorStar](https://metaphorstar.github.io/) has been accepted to **[ICLR 2027](https://openreview.net/forum?id=O2ZUx1KvnA)**!
+- **[Feb. 2026]** We released the [paper on arXiv](https://arxiv.org/abs/2602.10575).
+- **[Jan. 2026]** We released the code and datasets.
 
 ## ✨ Highlights
 
@@ -336,14 +339,15 @@ Token entropy analysis reveals the mechanism:
 
 ## Citation
 
-If you find our work helpful in your research, please cite the following paper:
+If you use MetaphorStar in your research, please cite our [ICLR 2027 paper](https://openreview.net/forum?id=O2ZUx1KvnA).
 
 ```bibtex
-@article{zhang2026metaphorstar,
-  title   = {{MetaphorStar}: Image Metaphor Understanding and Reasoning with End-to-End Visual Reinforcement Learning},
-  author  = {Zhang, Chenhao and Niu, Yazhe and Li, Hongsheng},
-  journal = {arXiv preprint arXiv:2602.10575},
-  year    = {2026}
+@inproceedings{zhang2027metaphorstar,
+  title     = {{MetaphorStar}: Image Metaphor Understanding and Reasoning with End-to-End Visual Reinforcement Learning},
+  author    = {Zhang, Chenhao and Niu, Yazhe and Li, Hongsheng},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=O2ZUx1KvnA}
 }
 ```
 
