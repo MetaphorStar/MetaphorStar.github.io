@@ -6,7 +6,7 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Accepted at ICLR 2027. MetaphorStar trains vision-language models to interpret visual metaphors through reinforcement learning. Explore TFQ-Data, TFQ-GRPO, and TFQ-Bench.">
+    <meta name="description" content="MetaphorStar trains vision-language models to interpret visual metaphors. With 984 true–false statements, the 7B model improves from 28% to 70% on MetaphorBench.">
     <link rel="canonical" href="https://metaphorstar.github.io/">
 
     <!-- Conference citation and original preprint date. -->
@@ -19,7 +19,7 @@
     <meta name="citation_online_date" content="2026/02/11">
     <meta name="citation_arxiv_id" content="2602.10575">
     <meta name="citation_abstract_html_url" content="https://openreview.net/forum?id=O2ZUx1KvnA">
-    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2602.10575">
+    <meta name="citation_pdf_url" content="https://openreview.net/pdf?id=O2ZUx1KvnA">
     <meta name="citation_language" content="en">
 
     <script type="application/ld+json">
@@ -35,6 +35,8 @@
         ],
         "datePublished": "2027",
         "publicationStatus": "Accepted",
+        "description": "MetaphorStar trains vision-language models to interpret visual metaphors. With 984 true–false statements, the 7B model improves from 28% to 70% on MetaphorBench.",
+        "encoding": {"@type":"MediaObject","contentUrl":"https://openreview.net/pdf?id=O2ZUx1KvnA","encodingFormat":"application/pdf"},
         "isPartOf": {
             "@type": "CreativeWork",
             "name": "The Fifteenth International Conference on Learning Representations (ICLR 2027)",
@@ -51,469 +53,357 @@
     <meta property="og:url" content="https://metaphorstar.github.io/" />
     <meta property="og:image" content="https://metaphorstar.github.io/assets/og_image.jpg" />
     <meta property="og:title" content="MetaphorStar | ICLR 2027" />
-    <meta property="og:description" content="Image Metaphor Understanding and Reasoning with End-to-End Visual Reinforcement Learning. Explore the paper, code, models, and datasets." />
+    <meta property="og:description" content="MetaphorStar trains vision-language models to interpret visual metaphors. With 984 true–false statements, the 7B model improves from 28% to 70% on MetaphorBench." />
 
     <!-- Twitter -->
     <meta name="twitter:url" content="https://metaphorstar.github.io/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://metaphorstar.github.io/assets/og_image.jpg" />
     <meta name="twitter:title" content="MetaphorStar | ICLR 2027" />
-    <meta name="twitter:description" content="Image Metaphor Understanding and Reasoning with End-to-End Visual Reinforcement Learning. Explore the paper, code, models, and datasets." />
+    <meta name="twitter:description" content="MetaphorStar trains vision-language models to interpret visual metaphors. With 984 true–false statements, the 7B model improves from 28% to 70% on MetaphorBench." />
 
-    <!-- All assets are self-hosted: third-party CDNs are slow or blocked in some regions. -->
     <link rel="preload" as="image" href="./assets/Teaser_new.webp" fetchpriority="high">
-    <!-- distill injects its own <style> on execution; style.css must come after it to override. -->
-    <script src="./static/js/distill_template.v2.js"></script>
-    <link rel="stylesheet" href="./static/css/style.css?v=iclr27">
-    <link rel="stylesheet" href="./static/katex/katex.min.css">
-    <script defer src="./static/katex/katex.min.js"></script>
-    <script defer src="./static/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {
-        delimiters: [
-            {left: '\\[', right: '\\]', display: true},
-            {left: '\\(', right: '\\)', display: false}
-        ],
-        throwOnError: false
-    });"></script>
-    <script defer src="./static/js/medium-zoom.min.js"></script>
-    <script defer src="./static/js/zoom.js"></script>
+    <link rel="stylesheet" href="./static/css/style.css?v=iclr27-2">
+    <script defer src="./static/js/paper.js?v=iclr27-2"></script>
 </head>
-<body>
-    <div class="header-wrapper">
-        <div class="header-container" id="header-container">
-            <div class="header-content">
-                <div class="paper-heading">
-                    <h1>MetaphorStar</h1>
-                    <a class="venue-link" href="https://openreview.net/forum?id=O2ZUx1KvnA" target="_blank" rel="noopener" aria-label="Accepted at ICLR 2027. View the paper on OpenReview">
-                        ICLR 2027
-                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg>
-                    </a>
-                </div>
-                <h2>Image Metaphor Understanding and Reasoning with End-to-End Visual Reinforcement Learning</h2>
-
-                <p>
-                    <strong>MetaphorStar</strong> is the first end-to-end visual reinforcement learning (RL) framework specifically designed for image implication understanding.
-                </p>
-
-                <div class="icon-container" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 20px; justify-content: flex-start;">
-                    <div class="icon-item" style="flex: 1 1 45%; min-width: 300px;">
-                        <img src="./static/img/icons/visual.svg" alt="Visual RL Icon">
-                        <div><strong>First Visual RL Framework for Image Metaphors</strong>: Integrating Chain-of-Thought reasoning with Group Relative Policy Optimization (GRPO).</div>
-                    </div>
-                    <div class="icon-item" style="flex: 1 1 45%; min-width: 300px;">
-                        <img src="./static/img/icons/data.svg" alt="Dataset Icon">
-                        <div><strong>Large-Scale Dataset & Benchmark</strong>: TFQ-Data with 14k high-quality training samples + TFQ-Bench for rigorous evaluation.</div>
-                    </div>
-                    <div class="icon-item" style="flex: 1 1 45%; min-width: 300px;">
-                        <img src="./static/img/icons/eval.svg" alt="SOTA Icon">
-                        <div><strong>State-of-the-Art Performance</strong>: Outperforms Gemini-3.0-Pro on multiple image implication benchmarks.</div>
-                    </div>
-                    <div class="icon-item" style="flex: 1 1 45%; min-width: 300px;">
-                        <img src="./static/img/icons/connector.svg" alt="Improvement Icon">
-                        <div><strong>82.6% Improvement</strong>: Massive accuracy gains on TFQ tasks compared to base models.</div>
-                    </div>
-                    <div class="icon-item" style="flex: 1 1 45%; min-width: 300px;">
-                        <img src="./static/img/icons/recipe.svg" alt="Reasoning Icon">
-                        <div><strong>Enhanced General Reasoning</strong>: Improves performance on general vision benchmarks (MMBench, MathVista, MMVet).</div>
-                    </div>
-                </div>
-
-                <div class="button-container" style="display: flex; flex-wrap: wrap; gap: 8px;">
-                    <a href="https://arxiv.org/abs/2602.10575" class="button paper-link" target="_blank">
-                        <svg class="btn-icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" transform="matrix(1.55,0,0,-1.55,-123.2,553.6)" d="m119.65 351.996c-5.85.135-11.194-3.299-13.502-8.676-2.196-5.27-.619-8.967 4.197-15.865 7.055-10.38 78.824-96.563 78.824-96.563l-15.883-14.863c-13.381-13.378-13.956-31.333-1.51-43.775l18.492-17.613-51.598-63.377c-4.006-4.268-6.485-11.756-4.248-17.131 2.278-5.536 7.697-9.129 13.684-9.07 3.834.096 7.433 1.874 9.838 4.861l61.369 57.057 94.576-90.07c3.194-3.084 7.443-4.84 11.883-4.91 1.604.004 3.198.245 4.732.715 5.779 1.806 10.249 6.418 11.871 12.252 1.3 5.474-.276 11.233-4.182 15.283l-83.086 100.012 14.879 13.834c11.096 10.003 11.154 27.391.127 37.469l-16.295 15.631 56.256 66.443.074.086.066.09c5.027 6.531 7.432 11.562 4.84 17.94-3.134 5.968-8.697 10.29-15.256 11.851-.677.091-1.359.136-2.043.137l-.004-.012c-4.429-.27-8.61-2.131-11.775-5.24l-.131-.107-.123-.111-65.207-59.127-89.897 86.24s-5.334 6.478-10.97 6.611zm178.104-33.041c.479-.002.957-.033 1.432-.096 4.843-1.333 8.956-4.54 11.432-8.91 1.449-3.562 1.003-6.457-4.197-13.215l-56.059-66.219-26.375 25.303 64.955 58.906c2.339 2.415 5.465 3.911 8.813 4.217v.014zM192.436 227.402l142.01-170.158c2.787-3.489 4.529-6.979 3.342-10.912-1.161-4.303-4.435-7.718-8.686-9.057-1.081-.334-2.205-.504-3.336-.506-3.208.076-6.27 1.356-8.576 3.588l-142.033 135.285c-11.172 11.172-9.482 26.02 1.393 36.895z"/></svg>
-                        <span>arXiv</span>
-                    </a>
-                    <a href="https://github.com/MING-ZCH/MetaphorStar" class="button" target="_blank">
-                        <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                        <span>Code</span>
-                    </a>
-                    <a href="https://huggingface.co/collections/MING-ZCH/metaphorstar" class="button" target="_blank">
-                        <img class="btn-icon" src="./static/img/icons/hf-logo.svg" alt="" width="95" height="88">
-                        <span>Models</span>
-                    </a>
-                    <a href="https://huggingface.co/collections/MING-ZCH/metaphorstar" class="button" target="_blank">
-                        <img class="btn-icon" src="./static/img/icons/hf-logo.svg" alt="" width="95" height="88">
-                        <span>TFQ-Data</span>
-                    </a>
-                    <a href="https://huggingface.co/collections/MING-ZCH/metaphorstar" class="button" target="_blank">
-                        <img class="btn-icon" src="./static/img/icons/hf-logo.svg" alt="" width="95" height="88">
-                        <span>TFQ-Bench</span>
-                    </a>
-                </div>
+<body id="top">
+<a href="#motivation" class="skip">Skip to the research</a>
+<header class="hero">
+    <div class="wrap hero-layout">
+        <div class="intro">
+            <div class="heading">
+                <img src="static/img/icons/metaphorstar_logo.svg" width="48" height="48" alt="">
+                <h1>MetaphorStar</h1>
+                <a class="venue" href="https://openreview.net/forum?id=O2ZUx1KvnA">ICLR 2027 ↗</a>
             </div>
-            <div class="header-image">
-                <img draggable="false" src="./assets/Teaser_new.webp" alt="MetaphorStar Teaser" class="teaser-image" width="1536" height="864" fetchpriority="high" decoding="async" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <p class="subtitle">Image Metaphor Understanding and Reasoning with End-to-End Visual Reinforcement Learning</p>
+            <p class="lede">We break a human interpretation into short true&#8288;–&#8288;false statements. With 984 statements from 100 images, a model learns to explain metaphors in its own words.</p>
+            <div class="actions">
+                <a href="https://openreview.net/pdf?id=O2ZUx1KvnA">Paper <span>↗</span></a>
+                <a href="https://github.com/MING-ZCH/MetaphorStar">Code</a>
+                <a href="#models">Models</a>
+                <a href="#data">Data</a>
+                <a href="https://arxiv.org/abs/2602.10575">arXiv</a>
             </div>
+        </div>
+        <aside class="hero-visual" aria-label="Main result">
+            <img src="assets/Teaser_new.webp" alt="A glowing star illuminates a brain surrounded by puzzle pieces." width="1536" height="864" fetchpriority="high">
+            <div class="callout"><span>MetaphorBench · 7B<br><small>Strict accuracy · 50 items</small></span><strong>28% <i>→</i> 70%</strong></div>
+        </aside>
+    </div>
+</header>
+<div class="authors wrap">
+    <p><a href="https://ming-zch.github.io/">Chenhao Zhang<sup>1,2</sup></a>
+    <a href="https://github.com/PaParaZz1">Yazhe Niu<sup>1,3</sup></a>
+    <a href="https://www.ee.cuhk.edu.hk/~hsli/">Hongsheng Li<sup>3</sup></a></p>
+    <div><span><sup>1</sup> Shanghai AI Laboratory</span><span><sup>2</sup> Huazhong University of Science and Technology</span><span><sup>3</sup> MMLab, The Chinese University of Hong Kong</span></div>
+    <div class="emails"><a href="mailto:zhangchenhao@pjlab.org.cn">zhangchenhao@pjlab.org.cn</a><a href="mailto:niuyazhe314@outlook.com">niuyazhe314@outlook.com</a></div>
+</div>
+<nav aria-label="On this page"><div class="wrap">
+    <a href="#top" class="brand" aria-label="Back to top"><img src="static/img/icons/metaphorstar_logo.svg" width="27" height="27" alt="">MetaphorStar</a>
+    <a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#data">Data</a><a href="#models">Models</a><a href="#experiments">Results</a><a href="#analysis">Analysis</a><a href="#citation">Cite</a>
+</div></nav>
+<main>
+<section id="motivation">
+    <p class="section-label">01 &nbsp; Motivation</p>
+<h2>What changed after the kiss?</h2>
+    <p>In the fairy tale, a kiss turns the frog into a prince. In this comic, the frog stays a frog. Spots appear on the princess’s face instead. What does the little red heart tell us?</p>
+    <div class="case">
+        <figure>
+<a class="enlarge" href="assets/frog-prince.jpg" aria-label="Open full-size figure. The princess kisses a frog. In the last panel she has spots on her face and a red heart floats between them.">
+<img loading="lazy" decoding="async" width="855" height="624" src="assets/frog-prince.jpg" alt="The princess kisses a frog. In the last panel she has spots on her face and a red heart floats between them."></a>
+<figcaption>Comic © Rémi Lascault · <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=2">Fig. 1 ↗</a></figcaption></figure>
+        <div class="questions">
+            <p class="mini">Which claims fit the comic?</p>
+            <details><summary>The frog turns into a prince.</summary><p><b>False.</b> The last panel shows the same frog in her hands.</p></details>
+            <details><summary>The princess is disappointed that the frog did not change.</summary><p><b>False.</b> The reference finds no evidence for disappointment. The heart suggests affection.</p></details>
+            <details><summary>Affection can survive a broken fairy-tale promise.</summary><p><b>True.</b> The expected transformation never happens, yet the heart remains.</p></details>
+            <p class="note">Select a statement to see its label and the evidence. Adapted from <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=26">Table 21 ↗</a></p>
         </div>
     </div>
-
-    <d-article>
-        <div class="byline">
-            <div class="byline-container">
-                <p>
-                    <a href="https://ming-zch.github.io/" class="author-link" target="_blank">Chenhao Zhang<sup>1,2</sup></a> &emsp;
-                    <a href="https://github.com/PaParaZz1" class="author-link" target="_blank">Yazhe Niu<sup>1,3</sup></a> &emsp;
-                    <a href="https://www.ee.cuhk.edu.hk/~hsli/" class="author-link" target="_blank">Hongsheng Li<sup>3</sup></a>
-                </p>
-                <p class="affiliation">
-                    <sup>1</sup>Shanghai AI Laboratory &emsp;
-                    <sup>2</sup>Huazhong University of Science and Technology <br>
-                    <sup>3</sup>The Chinese University of Hong Kong MMLab
-                </p>
-                <p class="affiliation" style="margin-top: 5px;">
-                    zhangchenhao@pjlab.org.cn &emsp; niuyazhe314@outlook.com
-                </p>
-            </div>
+    <p>A model might recognize the fairy tale and still get the ending wrong. Scoring its whole explanation at once makes it hard to tell where it went wrong. We check what the model saw and what it inferred separately.</p>
+</section>
+<section id="method">
+    <p class="section-label">02 &nbsp; Method</p>
+<h2>How MetaphorGRPO works</h2>
+    <p>The frog never changes. The heart suggests affection. The first statement checks what happened. The second asks what it meant. <strong>MetaphorQA</strong> pairs each image with true–false questions (TFQs) that test both kinds of reasoning.</p>
+    <figure class="diagram method-figure" id="fig-method">
+        <div class="method-steps segment" role="group" aria-label="Explore the method figure">
+            <button type="button" aria-pressed="true" aria-controls="method-scroll">Data</button>
+            <button type="button" aria-pressed="false" aria-controls="method-scroll">Training</button>
+            <button type="button" aria-pressed="false" aria-controls="method-scroll">Evaluation</button>
+            <button type="button" aria-pressed="false" aria-controls="method-scroll">7B study</button>
         </div>
-
-        <!-- Abstract/Intro -->
-        <p class="text abstract">
-            Metaphorical comprehension in images remains a critical challenge for AI systems. While Multimodal Large Language Models (MLLMs) excel at basic VQA, they struggle with nuanced cultural, emotional, and contextual implications. 
-            <br><br>
-            To address this, we propose <strong>MetaphorStar</strong>, the first end-to-end visual reinforcement learning (RL) framework for image implication tasks. Our framework introduces the <strong>TFQ (True-False Question)</strong> paradigm to convert subjective interpretations into verifiable binary judgments, enabling stable RL optimization.
-            Our open-source MetaphorStar family (3B, 7B, 32B), trained using <strong>TFQ-GRPO</strong>, achieves significant performance improvements and state-of-the-art results.
-        </p>
-
-        <!-- Navigation Icons -->
-        <div class="icon-row">
-            <a href="#motivation" class="icon-link">
-                <img src="./static/img/icons/visual.svg" alt="Motivation Icon" class="icon">
-                Motivation
-            </a>
-            <a href="#method" class="icon-link">
-                <img src="./static/img/icons/recipe.svg" alt="Method Icon" class="icon">
-                Method
-            </a>
-            <a href="#data" class="icon-link">
-                <img src="./static/img/icons/data.svg" alt="Data Icon" class="icon">
-                TFQ Data/Bench
-            </a>
-            <a href="#models" class="icon-link">
-                <img src="./static/img/icons/connector.svg" alt="Model Icon" class="icon">
-                Models
-            </a>
-            <a href="#experiments" class="icon-link">
-                <img src="./static/img/icons/eval.svg" alt="Experiments Icon" class="icon">
-                Experiments
+        <div class="method-scroll" id="method-scroll">
+            <a class="enlarge" href="assets/MetaphorStar-Fig2.png" aria-label="Open the complete method diagram at full resolution">
+                <picture>
+                    <source type="image/webp" srcset="assets/MetaphorStar-Fig2.webp">
+                    <img loading="lazy" decoding="async" width="3840" height="2160" src="assets/MetaphorStar-Fig2.png" alt="Data construction, reinforcement learning with groups of five responses and evaluation. With supervised warmup, 7B policy entropy falls from 1.23 to 0.29. Strict accuracy falls from 70% to 56%.">
+                </picture>
+                <span class="snap-data"></span><span class="snap-train"></span><span class="snap-test"></span>
+                <span class="snap-study" aria-hidden="true"><b>(d) SFT warmup vs. direct RL</b>
+                    <span class="compact-study">
+                        <span>7B model</span><b>SFT → RL</b><b>Direct RL</b>
+                        <span>Entropy</span><span>0.29</span><span>1.23</span>
+                        <span>TFQ</span><span>56%</span><span>70%</span>
+                        <span>MCQ</span><span>28%</span><span>74%</span>
+                        <span>OSQ / 5</span><span>3.66</span><span>3.22</span>
+                    </span>
+                    <span>With supervised warmup, the 7B model earns a higher score for its written explanations but makes more mistakes on true–false and multiple-choice questions.</span>
+                </span>
             </a>
         </div>
-        <p class="click-hint" style="width: 85%;">
-            <img src="./static/img/icons/click.gif" alt="" width="64" height="64" style="width: 1.5rem; height: auto;">
-            <strong>Click to jump to each section.</strong>
-        </p>
-        <hr>
-
-        <!-- Motivation Section -->
-        <div id="motivation" class="sub-section">
-            <h1 class="text">Motivation</h1>
-            <p class="text">
-                Understanding visual metaphors requires complex cognitive chains: 
-            </p>
-
-            <div class="flow-chain text" role="img" aria-label="Visual Elements, then Symbolic Recognition, then Metaphorical Mapping, then Cultural Context, then Deep Implication">
-                <span class="flow-node" style="background:#e1f5fe; border-color:#01579b;">Visual Elements</span>
-                <span class="flow-arrow">&rarr;</span>
-                <span class="flow-node" style="background:#e0f2f1; border-color:#004d40;">Symbolic Recognition</span>
-                <span class="flow-arrow">&rarr;</span>
-                <span class="flow-node" style="background:#fff3e0; border-color:#e65100;">Metaphorical Mapping</span>
-                <span class="flow-arrow">&rarr;</span>
-                <span class="flow-node" style="background:#f3e5f5; border-color:#4a148c;">Cultural Context</span>
-                <span class="flow-arrow">&rarr;</span>
-                <span class="flow-node flow-node-final" style="background:#ffebee; border-color:#b71c1c;">Deep Implication</span>
-            </div>
-
-            <p class="text">
-                Standard Supervised Fine-Tuning (SFT) is insufficient for teaching this process.
-            </p>
-            <p class="text">
-                We leverage <strong>Reinforcement Learning (RL)</strong> to optimize the reasoning process itself. However, applying RL to subjective visual interpretation is challenging due to the lack of "ground truth".
-                We solve this with the <strong>True-False Question (TFQ) Paradigm</strong>, which decomposes the single complex image metaphor problem into multiple rich TFQs across different levels:
-            </p>
-            <ul class="text">
-                <li><strong>Verifiable Binary Feedback</strong>: Converting subjective interpretations into verifiable True/False judgments with clear reward signals (\(r=1\) for correct, \(r=0\) for incorrect), enabling stable RL optimization.</li>
-                <li><strong>Forced Reasoning</strong>: Requiring explicit Chain-of-Thought (CoT) reasoning within <code>&lt;think&gt;...&lt;/think&gt;</code> tags.</li>
-            </ul>
+        <figcaption>The comic in this redraw of <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=4">Fig. 2 ↗</a> is a held-out example from Fig. 1. The five responses illustrate the reward rule. The 7B scores come from <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Table 9 ↗</a>.</figcaption>
+        <div class="figure-links"><a href="assets/MetaphorStar-Fig2.pdf">PDF</a><a href="assets/MetaphorStar-Fig2.png" download>4K PNG ↓</a><a href="assets/metaphorgrpo.jpg">Original figure</a></div>
+    </figure>
+    <div class="recipe">
+        <div><h3>Write the statements</h3><p>Several vision-language models use the image description and a human interpretation to propose statements. We cross-check the labels and review them by hand.</p></div>
+        <div><h3>Score each response</h3><p>The model sees one image and one statement. It describes the scene, explains the implication and answers T or F. A correct answer earns 0.5 points. Following the format earns another 0.5.</p></div>
+        <div><h3>Update the model</h3><p>For each prompt, <strong>MetaphorGRPO</strong> compares five responses and uses their relative rewards to update the policy. We train directly from the base model without supervised warmup or an LLM judge.</p></div>
+    </div>
+    <p class="links"><a href="https://github.com/MING-ZCH/MetaphorStar/tree/main/train">Training instructions ↗</a><a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=5">Reward and objective ↗</a><a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=22">Hyperparameters ↗</a></p>
+</section>
+<section id="data">
+    <p class="section-label">03 &nbsp; Data</p>
+<h2>Training and test splits</h2>
+    <p>The main experiments use <strong>984 statements from 100 images</strong>. The test set, <strong>MetaphorBench</strong>, contains 50 entries covering 44 distinct images. Six images each have two annotated entries. Each entry contributes 8–10 statements.</p>
+    <div id="fig-data-bench">
+    <table class="split"><caption class="sr-only">II-Bench data splits and unique images</caption>
+<thead><tr><th scope="col">Split</th><th scope="col">Entries</th><th scope="col">Images</th><th scope="col">TFQs</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://huggingface.co/datasets/MING-ZCH/TFQ-Data-Lite">MetaphorQA-Lite ↗</a><small>Main training</small></th><td>100</td><td>100</td><td>984</td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/datasets/MING-ZCH/TFQ-Data-Full">MetaphorQA-Full ↗</a><small>Scaling study</small></th><td>1,384</td><td>1,178</td><td>13,607</td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/datasets/MING-ZCH/TFQ-Bench-Lite">MetaphorBench ↗</a><small>Held-out test</small></th><td>50</td><td>44</td><td>492</td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/datasets/MING-ZCH/TFQ-Bench-Full">MetaphorBench-Full ↗</a><small>Complete pool</small></th><td>1,434</td><td>1,222</td><td>14,099</td></tr>
+</tbody></table>
+    </div>
+    <p class="note">Follow a split name to its original Hugging Face release. MetaphorBench-Full contains training examples. For models trained on Lite, the paper separately reports a larger image-disjoint evaluation on 1,236 entries.</p>
+    <details class="more"><summary>How were the test labels checked?</summary>
+        <p>Three annotators independently checked all 492 statements. Mean pairwise agreement was at least 98%. Exact and perceptual image hashes found no overlap between the 44 test images and the 1,178 distinct images in MetaphorQA-Full.</p>
+        <p class="links"><a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=18">Appendix B.1 ↗</a><a href="https://github.com/MING-ZCH/MetaphorStar/tree/main/dataset">Data construction ↗</a></p>
+    </details>
+</section>
+<section id="models">
+    <p class="section-label">04 &nbsp; Models</p>
+<h2>Three ways to test the same interpretation</h2>
+    <p>We train Qwen2.5-VL on true–false questions alone. At all three sizes, the model also improves at choosing among six interpretations and writing an explanation from scratch.</p>
+    <div id="fig-model-scaling">
+        <div class="table-top"><strong>Base → MetaphorStar</strong><a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=6">Table 5 ↗</a></div>
+        <table class="model-table"><caption class="sr-only">Scores before and after training on 984 propositions</caption>
+<thead><tr><th scope="col">Checkpoint</th><th scope="col">True–false</th><th scope="col">Six-way</th><th scope="col">Open / 5</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://huggingface.co/MING-ZCH/MetaphorStar-3B">MetaphorStar-3B ↗</a></th><td>20% → <b>62%</b></td><td>48% → <b>64%</b></td><td>2.44 → <b>3.06</b></td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/MING-ZCH/MetaphorStar-7B">MetaphorStar-7B ↗</a></th><td>28% → <b>70%</b></td><td>46% → <b>74%</b></td><td>2.34 → <b>3.22</b></td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/MING-ZCH/MetaphorStar-32B">MetaphorStar-32B ↗</a></th><td>56% → <b>74%</b></td><td>62% → <b>78%</b></td><td>3.08 → <b>3.94</b></td></tr>
+</tbody></table>
+    </div>
+    <p class="note">Select a checkpoint to open its model card. All three formats use the same 50 held-out entries.</p>
+    <details class="more"><summary>Compare all three model sizes</summary>
+        <figure>
+<a class="enlarge" href="assets/Model_Scaling.webp" aria-label="Open full-size figure. Across 3B, 7B and 32B, trained models improve on all three question formats.">
+<img loading="lazy" decoding="async" width="1680" height="1035" src="assets/Model_Scaling.webp" alt="Across 3B, 7B and 32B, trained models improve on all three question formats."></a>
+<figcaption>Model scaling, redrawn from <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Fig. 4 ↗</a></figcaption></figure>
+    </details>
+    <div class="metrics">
+        <p><b>TFQ · True–false</b>All statements in an entry must be correct. Getting nine out of ten earns zero for that entry.</p>
+        <p><b>MCQ · Multiple choice</b>Choose one of six readings on High-Level Bench-EN. The score is the percentage of correct choices.</p>
+        <p><b>OSQ · Open response</b>GPT-4o grades each response three times against the human reference. We report the mean on a 1–5 scale.</p>
+    </div>
+</section>
+<section id="experiments">
+    <p class="section-label">05 &nbsp; Results</p>
+<h2>Comparison with 32 baselines</h2>
+    <p><strong>MetaphorStar-32B</strong> gets every statement right on 37 of the 50 items (74%), tying Qwen3-VL-8B trained with the same method. It has the highest observed open-response score (3.94/5). Gemini-3.1-Pro leads on multiple choice (88%).</p>
+    <div id="fig-main-results">
+        <div class="table-top"><div class="segment" id="scope" role="group" aria-label="Displayed models"><button type="button" aria-pressed="true" data-mode="focus">Selected</button><button type="button" aria-pressed="false" data-mode="all">All 37</button></div><a class="download" href="results/metaphorbench.csv" download>Download CSV <span aria-hidden="true">↓</span></a></div>
+        <table class="leader" id="comparison">
+            <caption class="sr-only">MetaphorBench and High-Level Bench-EN on 50 entries. Select a column heading to sort.</caption>
+            <thead><tr><th scope="col"><button type="button" data-col="0">Model</button></th><th scope="col"><button type="button" data-col="1">TFQ</button></th><th scope="col"><button type="button" data-col="2">MCQ</button></th><th scope="col"><button type="button" data-col="3">OSQ</button></th></tr></thead>
+            <tbody>
+<tr data-focus="1" class="trained"><th scope="row">MetaphorStar-32B</th><td class="best">74%</td><td>78%</td><td class="best">3.94</td></tr>
+<tr data-focus="1" class="trained"><th scope="row">Qwen3-VL-8B<small> + MetaphorGRPO</small></th><td class="best">74%</td><td>78%</td><td>3.64</td></tr>
+<tr data-focus="1" class=""><th scope="row">Qwen3.8-Max</th><td>70%</td><td>84%</td><td>3.80</td></tr>
+<tr data-focus="1" class=""><th scope="row">Gemini-3.1-Pro</th><td>60%</td><td class="best">88%</td><td>3.06</td></tr>
+<tr data-focus="1" class=""><th scope="row">Gemini-3.0-Pro</th><td>58%</td><td>76%</td><td>3.82</td></tr>
+<tr data-focus="1" class=""><th scope="row">GPT-5.6-Sol</th><td>54%</td><td>78%</td><td>3.12</td></tr>
+<tr data-focus="1" class="trained"><th scope="row">MetaphorStar-7B</th><td>70%</td><td>74%</td><td>3.22</td></tr>
+<tr data-focus="1" class=""><th scope="row">Qwen2.5-VL-7B</th><td>28%</td><td>46%</td><td>2.34</td></tr>
+<tr data-focus="1" class="trained"><th scope="row">MetaphorStar-3B</th><td>62%</td><td>64%</td><td>3.06</td></tr>
+<tr data-focus="0" class=""><th scope="row">Qwen2.5-VL-3B</th><td>20%</td><td>48%</td><td>2.44</td></tr>
+<tr data-focus="0" class=""><th scope="row">LLaVA-1.5-7B</th><td>0%</td><td>16%</td><td>2.06</td></tr>
+<tr data-focus="0" class=""><th scope="row">DeepSeek-VL2</th><td>20%</td><td>46%</td><td>2.82</td></tr>
+<tr data-focus="0" class=""><th scope="row">GLM-4.1V-8B</th><td>38%</td><td>60%</td><td>2.60</td></tr>
+<tr data-focus="0" class=""><th scope="row">Qwen3-VL-8B</th><td>44%</td><td>62%</td><td>3.12</td></tr>
+<tr data-focus="0" class=""><th scope="row">Qwen2.5-VL-32B</th><td>56%</td><td>62%</td><td>3.08</td></tr>
+<tr data-focus="0" class=""><th scope="row">GPT-4o-mini</th><td>36%</td><td>44%</td><td>2.98</td></tr>
+<tr data-focus="0" class=""><th scope="row">Gemini-2.5-Flash</th><td>56%</td><td>76%</td><td>3.34</td></tr>
+<tr data-focus="0" class=""><th scope="row">Qwen2.5-VL-72B</th><td>50%</td><td>72%</td><td>1.56</td></tr>
+<tr data-focus="0" class=""><th scope="row">InternVL3-78B</th><td>36%</td><td>70%</td><td>3.42</td></tr>
+<tr data-focus="0" class=""><th scope="row">GLM-4V-Plus</th><td>42%</td><td>64%</td><td>3.01</td></tr>
+<tr data-focus="0" class=""><th scope="row">Grok-3</th><td>36%</td><td>66%</td><td>3.24</td></tr>
+<tr data-focus="0" class=""><th scope="row">Claude-3.5-Sonnet</th><td>38%</td><td>68%</td><td>3.22</td></tr>
+<tr data-focus="0" class=""><th scope="row">Claude-4.0-Sonnet</th><td>52%</td><td>60%</td><td>3.46</td></tr>
+<tr data-focus="0" class=""><th scope="row">GPT-4o</th><td>50%</td><td>74%</td><td>2.94</td></tr>
+<tr data-focus="0" class=""><th scope="row">GPT-4.1</th><td>40%</td><td>74%</td><td>3.30</td></tr>
+<tr data-focus="0" class=""><th scope="row">Gemini-2.5-Flash-Thinking</th><td>54%</td><td>78%</td><td>3.42</td></tr>
+<tr data-focus="0" class=""><th scope="row">QVQ-72B</th><td>28%</td><td>62%</td><td>3.10</td></tr>
+<tr data-focus="0" class=""><th scope="row">o4-mini</th><td>42%</td><td>58%</td><td>3.26</td></tr>
+<tr data-focus="0" class=""><th scope="row">Doubao-1.5-Thinking-Vision-Pro</th><td>62%</td><td>66%</td><td>3.16</td></tr>
+<tr data-focus="0" class=""><th scope="row">Grok-3-Reasoning</th><td>36%</td><td>74%</td><td>3.06</td></tr>
+<tr data-focus="0" class=""><th scope="row">Claude-4.6-Opus</th><td>52%</td><td>70%</td><td>3.60</td></tr>
+<tr data-focus="0" class=""><th scope="row">GPT-5.4</th><td>58%</td><td>74%</td><td>3.64</td></tr>
+<tr data-focus="0" class=""><th scope="row">Claude-Sonnet-5</th><td>38%</td><td>58%</td><td>2.86</td></tr>
+<tr data-focus="0" class=""><th scope="row">Claude-Opus-4.7</th><td>42%</td><td>64%</td><td>3.02</td></tr>
+<tr data-focus="0" class=""><th scope="row">Gemini-3.8-Flash</th><td>56%</td><td>78%</td><td>3.46</td></tr>
+<tr data-focus="0" class=""><th scope="row">Grok-4.6</th><td>56%</td><td>76%</td><td>3.56</td></tr>
+<tr data-focus="0" class="trained"><th scope="row">LLaVA-1.5-7B<small> + MetaphorGRPO</small></th><td>6%</td><td>34%</td><td>2.78</td></tr>
+            </tbody>
+        </table>
+        <p class="note"><b class="key">Best observed score</b> in each column. The 74% vs. 70% TFQ gap over Qwen3.8-Max amounts to two entries and is statistically inconclusive (McNemar p ≥ 0.50). The small OSQ gap also falls within sampling noise. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=23">Table 19 ↗</a></p>
+    </div>
+    <h3>A larger test with 1,236 held-out items</h3>
+    <p>MetaphorStar-7B answers <b>96.0%</b> of the 12,165 statements correctly. Requiring every statement in an item to be correct brings its score to <b>71.9%</b>, up from 39.4% for the base model.</p>
+    <div class="plot" id="held-out">
+        <div class="table-top"><div class="segment" data-switch="held-out-metric" role="group" aria-label="Held out metric"><button type="button" data-option="0" aria-pressed="true">Strict item</button><button type="button" data-option="1" aria-pressed="false">Per statement</button></div><a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=7">Table 7 ↗</a></div>
+        <div class="legend"><span>Qwen2.5-VL</span><span>MetaphorStar</span></div>
+        <div data-panel="held-out-metric" data-index="0"><h4>All statements correct · 1,236 entries</h4>
+<div class="bar-group"><b>3B</b><div class="bars"><span style="--w:22.5%" class="base"></span><span style="--w:64%"></span></div><span class="range">22.5 <i>→</i> <strong>64.0%</strong></span></div>
+<div class="bar-group"><b>7B</b><div class="bars"><span style="--w:39.4%" class="base"></span><span style="--w:71.9%"></span></div><span class="range">39.4 <i>→</i> <strong>71.9%</strong></span></div>
+<div class="bar-group"><b>32B</b><div class="bars"><span style="--w:52.3%" class="base"></span><span style="--w:76.1%"></span></div><span class="range">52.3 <i>→</i> <strong>76.1%</strong></span></div>
+</div>
+        <div data-panel="held-out-metric" data-index="1"><h4>Individual accuracy · 12,165 statements</h4>
+<div class="bar-group"><b>3B</b><div class="bars"><span style="--w:84.7%" class="base"></span><span style="--w:95%"></span></div><span class="range">84.7 <i>→</i> <strong>95.0%</strong></span></div>
+<div class="bar-group"><b>7B</b><div class="bars"><span style="--w:88.8%" class="base"></span><span style="--w:96%"></span></div><span class="range">88.8 <i>→</i> <strong>96.0%</strong></span></div>
+<div class="bar-group"><b>32B</b><div class="bars"><span style="--w:92.4%" class="base"></span><span style="--w:96.8%"></span></div><span class="range">92.4 <i>→</i> <strong>96.8%</strong></span></div>
+</div>
+    </div>
+    <p class="links"><a class="download" href="results/held-out.csv" download>Download CSV <span aria-hidden="true">↓</span></a><a href="https://github.com/MING-ZCH/MetaphorStar/tree/main/evaluation">Evaluation protocol ↗</a></p>
+    <h3>How much does the image matter?</h3>
+    <p>We kept the statements and changed only the images on GoFigure. MetaphorStar-7B scored <b>80.8%</b> with the right image, <b>62.6%</b> without an image and <b>54.4%</b> with a mismatched image. Chance is 50%.</p>
+    <figure class="diagram">
+<a class="enlarge" href="assets/external-transfer.png" aria-label="Open full-size figure. GoFigure and CII-Bench transfer scores, plus tests with matched, missing and shuffled images.">
+<img loading="lazy" decoding="async" width="1940" height="1110" src="assets/external-transfer.png" alt="GoFigure and CII-Bench transfer scores, plus tests with matched, missing and shuffled images."></a>
+<figcaption>GoFigure measures accuracy on 2,556 English claims. CII-Bench uses 800 Chinese multiple-choice questions. Neither dataset was used for training. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=8">Fig. 3 ↗</a></figcaption></figure>
+    <p>Despite training on English statements only, 7B also improves from <b>42.5% to 51.4%</b> on CII-Bench. <a class="download" href="results/external.csv" download>Download CSV <span aria-hidden="true">↓</span></a></p>
+    <div id="fig-general-results">
+        <h3>Transfer to visual reasoning</h3>
+        <p>Across ten reasoning scores from nine benchmarks, 7B improves by <b>3.1 points</b>, including +6.2 on MathVerse and +3.1 on LogicVista. Changes in general visual understanding are smaller, ranging from 0.0 to +0.3 on average.</p>
+        <table class=""><caption class="sr-only">Average benchmark scores before and after training</caption>
+<thead><tr><th scope="col">Model size</th><th scope="col">Reasoning</th><th scope="col">Understanding</th></tr></thead>
+<tbody>
+<tr><th scope="row">3B</th><td>24.5 → <b>25.2</b></td><td>67.2 → <b>67.3</b></td></tr>
+<tr><th scope="row">7B</th><td>32.4 → <b>35.5</b></td><td>72.4 → <b>72.7</b></td></tr>
+<tr><th scope="row">32B</th><td>38.1 → <b>40.9</b></td><td>75.1 → <b>75.1</b></td></tr>
+</tbody></table>
+        <details class="more"><summary>See all 24 scores by model size</summary>
+            <p>Each cell shows the base model followed by MetaphorStar. Some scores fall, including MMVet-Hard at 32B (64.0 → 59.6). Averages in the paper use unrounded results.</p>
+            <table class="tight"><caption class="sr-only">Scores before and after training, by model size</caption>
+<thead><tr><th scope="col">Dataset</th><th scope="col">3B</th><th scope="col">7B</th><th scope="col">32B</th></tr></thead>
+<tbody>
+<tr><th scope="row">MMMU (test)</th><td>42.3 → 45.1</td><td>42.0 → 48.8</td><td>33.6 → 49.8</td></tr>
+<tr><th scope="row">VisualPuzzles</th><td>31.0 → 33.8</td><td>33.7 → 35.9</td><td>37.2 → 39.7</td></tr>
+<tr><th scope="row">LogicVista</th><td>39.4 → 39.4</td><td>44.1 → 47.2</td><td>55.0 → 56.6</td></tr>
+<tr><th scope="row">VisuLogic</th><td>19.1 → 18.8</td><td>24.7 → 26.9</td><td>26.3 → 25.5</td></tr>
+<tr><th scope="row">V*</th><td>34.0 → 34.0</td><td>71.2 → 76.4</td><td>81.1 → 81.2</td></tr>
+<tr><th scope="row">ZeroBench (main)</th><td>0.0 → 0.0</td><td>0.0 → 1.0</td><td>0.0 → 1.0</td></tr>
+<tr><th scope="row">ZeroBench (sub)</th><td>5.4 → 6.6</td><td>14.1 → 15.3</td><td>15.6 → 18.0</td></tr>
+<tr><th scope="row">MathVision</th><td>21.2 → 22.2</td><td>25.1 → 25.3</td><td>37.4 → 38.1</td></tr>
+<tr><th scope="row">MathVerse (Vision)</th><td>29.2 → 30.0</td><td>35.2 → 41.4</td><td>48.4 → 50.8</td></tr>
+<tr><th scope="row">WeMath</th><td>22.9 → 21.7</td><td>34.3 → 36.7</td><td>46.1 → 48.6</td></tr>
+<tr><th scope="row"><b>Reasoning avg.</b></th><td>24.5 → 25.2</td><td>32.4 → 35.5</td><td>38.1 → 40.9</td></tr>
+<tr><th scope="row">SEEDBench</th><td>74.0 → 74.0</td><td>77.0 → 77.1</td><td>77.4 → 77.6</td></tr>
+<tr><th scope="row">SEEDBench2-Plus</th><td>63.3 → 63.6</td><td>70.7 → 70.8</td><td>72.4 → 73.2</td></tr>
+<tr><th scope="row">MMBench 1.0 EN (test)</th><td>79.1 → 79.7</td><td>83.5 → 83.5</td><td>86.4 → 85.8</td></tr>
+<tr><th scope="row">MMBench 1.1 EN (test)</th><td>76.8 → 77.6</td><td>82.2 → 82.5</td><td>84.0 → 84.4</td></tr>
+<tr><th scope="row">MMStar</th><td>55.9 → 55.5</td><td>63.9 → 64.1</td><td>66.3 → 68.5</td></tr>
+<tr><th scope="row">OCRBench</th><td>79.7 → 81.8</td><td>86.4 → 88.6</td><td>85.6 → 86.1</td></tr>
+<tr><th scope="row">AI2D (test)</th><td>80.8 → 81.2</td><td>83.9 → 84.4</td><td>82.3 → 83.3</td></tr>
+<tr><th scope="row">ScienceQA (test)</th><td>81.4 → 81.8</td><td>89.0 → 89.0</td><td>90.9 → 91.3</td></tr>
+<tr><th scope="row">POPE</th><td>85.9 → 86.2</td><td>85.9 → 86.0</td><td>85.7 → 86.3</td></tr>
+<tr><th scope="row">MMT-Bench (val)</th><td>56.3 → 56.6</td><td>62.1 → 62.3</td><td>65.3 → 65.7</td></tr>
+<tr><th scope="row">RealWorldQA</th><td>65.4 → 62.4</td><td>68.5 → 68.1</td><td>70.1 → 71.1</td></tr>
+<tr><th scope="row">BLINK (val)</th><td>44.7 → 44.5</td><td>55.3 → 56.6</td><td>63.7 → 62.9</td></tr>
+<tr><th scope="row">HallusionBench</th><td>46.3 → 46.5</td><td>51.7 → 49.9</td><td>56.7 → 55.3</td></tr>
+<tr><th scope="row">MMVet-Hard</th><td>50.7 → 50.2</td><td>52.9 → 54.6</td><td>64.0 → 59.6</td></tr>
+<tr><th scope="row"><b>Understanding avg.</b></th><td>67.2 → 67.3</td><td>72.4 → 72.7</td><td>75.1 → 75.1</td></tr>
+</tbody></table>
+        </details>
+        <p class="links"><a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=6">Table 6 ↗</a><a class="download" href="results/visual-benchmarks.csv" download>Download CSV <span aria-hidden="true">↓</span></a></p>
+    </div>
+</section>
+<section id="analysis">
+    <p class="section-label">06 &nbsp; Analysis</p>
+<h2>When a higher judge score hides more mistakes</h2>
+    <p>We trained a 7B model to imitate a teacher’s explanations before reinforcement learning. With this supervised fine-tuning (SFT) step, its open-response score rises from 3.22 to 3.66. Its multiple-choice accuracy falls from 74% to 28%.</p>
+    <div id="fig-train-strategy">
+        <table class="strategies"><caption class="sr-only">The 7B training strategy study</caption>
+<thead><tr><th scope="col">Training · 7B</th><th scope="col">TFQ</th><th scope="col">MCQ</th><th scope="col">OSQ</th><th scope="col">Entropy</th></tr></thead>
+<tbody>
+<tr><th scope="row">Qwen2.5-VL-7B</th><td>28%</td><td>46%</td><td>2.34</td><td>1.33</td></tr>
+<tr><th scope="row">SFT</th><td>42%</td><td>28%</td><td>3.34</td><td>0.30</td></tr>
+<tr><th scope="row">SFT → MetaphorGRPO</th><td>56%</td><td>28%</td><td>3.66</td><td>0.29</td></tr>
+<tr><th scope="row">MetaphorGRPO</th><td>70%</td><td>74%</td><td>3.22</td><td>1.23</td></tr>
+</tbody></table>
+        <p class="links"><a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Table 9 ↗</a><a class="download" href="results/training-strategies.csv" download>Download CSV <span aria-hidden="true">↓</span></a></p>
+    </div>
+    <div class="split-panel" id="fig-token-entropy">
+        <figure>
+<a class="enlarge" href="assets/policy-entropy.jpg" aria-label="Open full-size figure. Direct RL maintains higher policy entropy across training steps than RL after supervised warmup.">
+<img loading="lazy" decoding="async" width="2686" height="1568" src="assets/policy-entropy.jpg" alt="Direct RL maintains higher policy entropy across training steps than RL after supervised warmup."></a>
+<figcaption>Policy entropy during RL after SFT (orange) and during direct RL (blue). <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Fig. 5 ↗</a></figcaption></figure>
+        <div>
+            <h3>The “SFT Curse”</h3>
+            <p>Policy entropy falls to <b>0.30</b> after SFT and stays at <b>0.29</b> during subsequent RL, compared with <b>1.23</b> for direct RL. Lower entropy suggests less room to explore alternative answers. This finding is specific to our teacher and training setup.</p>
         </div>
-
-        <!-- Method Section -->
-        <div id="method" class="sub-section">
-            <h1 class="text">Method</h1>
-            
-            <h3 class="text">1. Why TFQ?</h3>
-            <p class="text">
-                Current benchmarks like <strong>MCQ</strong> (Multiple-Choice Question) and <strong>OSQ</strong> (Open-Style Question) have limitations. MCQ is stable but medium-difficulty, while OSQ is hard but difficult to evaluate and optimize.
-                <br><br>
-                We introduce <strong>True-False Question (TFQ)</strong> as a fine-grained foundation because it offers:
-            </p>
-            <ul class="text">
-                <li><strong>Knowledge Density (⭐⭐⭐)</strong>: 5-10 distinct propositions per image provide dense supervision.</li>
-                <li><strong>Learnability (⭐⭐⭐)</strong>: Binary outcomes create clear gradient signals and reduce search space.</li>
-                <li><strong>Verifiability (⭐⭐⭐)</strong>: Definitive True/False answers eliminate ambiguity and enable objective reward calculation (\(r=1\) or \(r=0\)), which is critical for RL stability.</li>
-            </ul>
-
-            <h3 class="text">2. TFQ-Data & TFQ-Bench</h3>
-            <p class="text">
-                We construct a large-scale dataset leveraging 1,434 high-quality metaphorical images from <a href="https://github.com/II-Bench/II-Bench">II-Bench</a>.
-                We ensure high quality through <strong>Human-in-the-loop Prompting</strong> with Expert-validated Ground-Truth Implication and high-quality, human-authored reference examples, which align the model’s outputs with human-logical constraints. We also manually verify the generated data.
-            </p>
-            <p class="text">
-                <strong>Generation Pipeline & Design Principles:</strong>
-                <ul class="text">
-                    <li><strong>Comprehensive Coverage:</strong> 5-10 QA pairs per image (Train: ~14k, Bench: ~14k), evaluating understanding of key content related to the central metaphor.</li>
-                    <li><strong>Beyond Implication:</strong> Questions probe not only the deep implication but also primary visual information (similar to basic VQA).</li>
-                    <li><strong>Hierarchical Difficulty:</strong> False statements are plausible distractors; True statements are clearly grounded in visual/contextual evidence.</li>
-                </ul>
-            </p>
-            <d-figure id="fig-data-bench">
-                <figure>
-                    <img data-zoomable="" draggable="false" src="./assets/TFQ_Data_Bench.webp" width="722" height="187" loading="lazy" decoding="async" alt="TFQ Data and Bench" style="width: 80%; display: block; margin: auto;">
-                    <figcaption>
-                        <strong>Figure 1:</strong> Overview of TFQ-Data and TFQ-Bench splits. TFQ-Data-Full contains ~14k questions for training, while TFQ-Bench provides rigorous evaluation sets strictly disjoint from training data.
-                    </figcaption>
-                </figure>
-            </d-figure>
-            <!-- <p class="text">
-                <strong>TFQ-Data (Training)</strong>:
-                <ul>
-                    <li><strong>TFQ-Data-Full</strong>: 1,384 images, 13,607 questions.</li>
-                    <li><strong>TFQ-Data-Lite</strong>: 100 images, 984 questions (curated).</li>
-                </ul>
-                <strong>TFQ-Bench (Evaluation)</strong>:
-                <ul>
-                    <li><strong>TFQ-Bench-Full</strong>: 1,434 images, 14,099 questions.</li>
-                    <li><strong>TFQ-Bench-Lite</strong>: 50 images, 492 questions.</li>
-                </ul>
-            </p> -->
-
-            <h3 class="text">3. TFQ-GRPO: Visual Reinforcement Learning</h3>
-            <p class="text">
-                <strong>TFQ-GRPO</strong> (Group Relative Policy Optimization for True-False Questions) is our specialized visual RL algorithm.
-            </p>
-            <p class="text">
-                <strong>Structured Output Format</strong>: We enforce a strict structure separating reasoning from judgment:
-                <br>
-                <code>&lt;think&gt; [reasoning] &lt;/think&gt; &lt;answer&gt; [True/False] &lt;/answer&gt;</code>
-            </p>
-            <p class="text">
-                <strong>Multi-Component Reward Function</strong>:
-                <br>
-                <span style="display:block; text-align:center;">\[R_{\text{total}} = R_{\text{accuracy}} + \lambda_{\text{format}} \cdot R_{\text{format}}\]</span>
-                Correctness is rewarded based on the binary answer, while format rewards ensure structural compliance.
-            </p>
-            <p class="text">
-                <strong>Group Relative Optimization</strong>: We sample \(K\) diverse outputs for each question and optimize the policy based on the relative advantage of each output compared to the group average.
-            </p>
-        </div>
-
-        <!-- Models Section -->
-        <div id="models" class="sub-section">
-            <h1 class="text">MetaphorStar Model Family</h1>
-            <p class="text">We introduce the MetaphorStar family, which comprises three sizes: 3B, 7B, and 32B. We utilize the QwenVL-2.5 series as the base model.</p>
-            <table style="width:100%; border-collapse: collapse; margin: 20px 0; font-family: sans-serif;">
-                <thead style="background-color: #f2f2f2;">
-                    <tr>
-                        <th style="padding: 10px; border: 1px solid #ddd;">Model</th>
-                        <th style="padding: 10px; border: 1px solid #ddd;">Base Model</th>
-                        <th style="padding: 10px; border: 1px solid #ddd;">Size</th>
-                        <th style="padding: 10px; border: 1px solid #ddd;">Link</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #ddd;"><strong>MetaphorStar-3B</strong></td>
-                        <td style="padding: 10px; border: 1px solid #ddd;">Qwen2.5-VL-3B</td>
-                        <td style="padding: 10px; border: 1px solid #ddd;">3B</td>
-                        <td style="padding: 10px; border: 1px solid #ddd;"><a href="https://huggingface.co/MING-ZCH/MetaphorStar-3B">HuggingFace</a></td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #ddd;"><strong>MetaphorStar-7B</strong></td>
-                        <td style="padding: 10px; border: 1px solid #ddd;">Qwen2.5-VL-7B</td>
-                        <td style="padding: 10px; border: 1px solid #ddd;">7B</td>
-                        <td style="padding: 10px; border: 1px solid #ddd;"><a href="https://huggingface.co/MING-ZCH/MetaphorStar-7B">HuggingFace</a></td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #ddd;"><strong>MetaphorStar-32B</strong></td>
-                        <td style="padding: 10px; border: 1px solid #ddd;">Qwen2.5-VL-32B</td>
-                        <td style="padding: 10px; border: 1px solid #ddd;">32B</td>
-                        <td style="padding: 10px; border: 1px solid #ddd;"><a href="https://huggingface.co/MING-ZCH/MetaphorStar-32B">HuggingFace</a></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <h3 class="text">Analyzing Token Entropy in Reasoning</h3>
-            <p class="text">
-                To gain insight into the internal reasoning mechanisms of our model, we analyze its token-level generation entropy. Figure 3 provides a visualization of this entropy as MetaphorStar-7B generates responses for the TFQ, MCQ, and OSQ tasks.
-            </p>
-            <d-figure id="fig-token-entropy">
-                <figure>
-                    <img data-zoomable="" draggable="false" src="./assets/Visualization_of_token_entropy.webp" data-zoom-src="./assets/Visualization_of_token_entropy_full.webp" width="1800" height="1440" loading="lazy" decoding="async" alt="Token Entropy Visualization" style="width: 100%;">
-                    <figcaption>
-                        <strong>Figure 3:</strong> The visualization of token entropy for MetaphorStar-7B on TFQ, MCQ, and OSQ. High-entropy (red) indicates high uncertainty, while low-entropy (blue) indicates high confidence.
-                    </figcaption>
-                </figure>
-            </d-figure>
-            <p class="text">
-                Our analysis reveals that high-entropy tokens, representing points of highest uncertainty for the model, are not randomly distributed. This aligns with recent findings that "high-entropy minority" of tokens is critical for complex reasoning. In the context of image implication, we observe that these spikes in uncertainty consistently occur at crucial semantic and logical junctions.
-            </p>
-            <p class="text">
-                Specifically, the model exhibits high entropy when generating logical connectors (e.g., "therefore", "thus", "but") that pivot the argument or establish a causal link. We also note high entropy for key function words (e.g., "the", "is"), quantifiers, and pronouns, suggesting that the model's core cognitive effort is concentrated on making definitive logical leaps and structuring the relationship between concepts. Conversely, low-entropy (high-confidence) tokens are typically associated with reproducing factual details from the image or completing deterministic phrasal structures.
-            </p>
-
-        </div>
-
-        <!-- Experiments Section -->
-        <div id="experiments" class="sub-section">
-            <h1 class="text">Experiments & Results</h1>
-            
-            <h3 class="text">Main Results on Metaphor Benchmarks</h3>
-            <p class="text">
-                <strong>State-of-the-Art Performance:</strong> MetaphorStar-32B achieves SOTA on all major benchmarks.
-            </p>
-            <ul class="text">
-                <li><strong>TFQ:</strong> We outperform Gemini-3.0-Pro, demonstrating superior discriminative visual reasoning. <strong>(TFQ evaluation uses a strict "all-or-nothing" metric: a sample is correct only if ALL questions for the image, e.g., 10/10, are answered correctly.)</strong></li>
-                <li><strong>MCQ:</strong> Our model surpasses open-source models and rivals closed-source giants.</li>
-                <li><strong>OSQ:</strong> The rich reasoning patterns learned via RL transfer directly to generation tasks, producing deeper and more culturally aware interpretations.</li>
-            </ul>
-            <d-figure id="fig-main-results">
-                <figure>
-                    <img data-zoomable="" draggable="false" src="./assets/Main_results.webp" width="1486" height="1113" loading="lazy" decoding="async" alt="Main Results">
-                    <figcaption>
-                        <strong>Figure 2:</strong> Main performance comparison. MetaphorStar-32B outperforms Gemini-3.0-Pro on several metrics.
-                    </figcaption>
-                </figure>
-            </d-figure>
-
-            <h3 class="text">General Visual Reasoning</h3>
-            <p class="text">
-                <strong>Does learning metaphor help general vision? YES.</strong>
-                <br>
-                We evaluated MetaphorStar on general benchmarks (MMBench, MathVista, MMVet). The results show that training on <em>implication</em> tasks improves valid performance on <em>general</em> complex reasoning tasks, suggesting that "Image Metaphor Understanding" serves as a high-level cognitive workout for MLLMs.
-            </p>
-            <d-figure id="fig-general-results">
-                <figure>
-                    <img data-zoomable="" draggable="false" src="./assets/General_results.webp" width="1524" height="914" loading="lazy" decoding="async" alt="General Results">
-                    <figcaption>
-                        <strong>Figure 4:</strong> Performance on general vision benchmarks.
-                    </figcaption>
-                </figure>
-            </d-figure>
-            
-            <h3 class="text">Ablation Study</h3>
-            <p class="text">
-                We conduct comprehensive ablation studies to validate our design choices and understand the factors contributing to MetaphorStar's success. Our analysis covers four critical dimensions: model scale, data scale, architectural choices, and training strategies.
-            </p>
-            
-            <h4 class="text">1. Model & Data Scaling</h4>
-            
-            <p class="text">
-                <strong>Model Parameter Scaling:</strong> We observed consistent performance gains scaling from 3B to 32B. Larger models benefit more significantly from the RL stage, showing emergent reasoning capabilities with longer CoT paths.
-            </p>
-            <d-figure id="fig-model-scaling">
-                <figure>
-                    <img data-zoomable="" draggable="false" src="./assets/Model_Scaling.webp" width="947" height="393" loading="lazy" decoding="async" alt="Model Scaling" style="width: 80%; display: block; margin: auto;">
-                    <figcaption>
-                        <strong>Figure 5: Model Parameter Scaling.</strong> We observed consistent performance gains scaling from 3B to 32B. Larger models benefit more significantly from the RL stage.
-                    </figcaption>
-                </figure>
-            </d-figure>
-
-            <p class="text">
-                <strong>Training Data Scaling:</strong> Scaling TFQ-Data from 1k to 14k samples shows a log-linear improvement in reasoning accuracy. The diversity of the dataset (covering politics, art, humor) is crucial for preventing overfitting to specific visual styles.
-            </p>
-            <d-figure id="fig-data-scaling">
-                <figure>
-                    <img data-zoomable="" draggable="false" src="./assets/Data_Scaling.webp" width="568" height="193" loading="lazy" decoding="async" alt="Data Scaling" style="width: 80%; display: block; margin: auto;">
-                    <figcaption>
-                        <strong>Figure 6: Data Training Scaling.</strong> Scaling TFQ-Data from 1k to 14k samples shows a log-linear improvement in reasoning accuracy.
-                    </figcaption>
-                </figure>
-            </d-figure>
-
-            <h4 class="text">2. Different Model Architecture</h4>
-            <p class="text">
-                We validated our framework across LLaVA architectures. TFQ-GRPO proves to be model-agnostic, consistently improving the reasoning baseline of different backbones.
-            </p>
-            <d-figure id="fig-arch-study">
-                <figure>
-                    <img data-zoomable="" draggable="false" src="./assets/Different_Architecture.webp" width="605" height="217" loading="lazy" decoding="async" alt="Different Architecture" style="width: 80%; display: block; margin: auto;">
-                    <figcaption><strong>Figure 7:</strong> Ablation on Different Model Architectures.</figcaption>
-                </figure>
-            </d-figure>
-
-            <h4 class="text">3. Different Training Strategy</h4>
-            <p class="text">
-                We explore the impact of different training strategies by comparing three approaches: <strong>TFQ-SFT</strong> (SFT only), <strong>TFQ-SFT + TFQ-GRPO</strong> (SFT warmup + RL), and <strong>TFQ-GRPO</strong> (End-to-end RL).
-                <br>
-                Counterintuitively, <strong>SFT warmup actively harms performance</strong>. End-to-end RL (TFQ-GRPO) achieves best results on TFQ and MCQ. SFT-involving strategies cause catastrophic collapse on MCQ (46% → 28%), indicating severe generalization damage due to "SFT Curse" and entropy collapse.
-            </p>
-            <d-figure id="fig-train-strategy">
-                <figure>
-                    <img data-zoomable="" draggable="false" src="./assets/Different_Training_Strategy.webp" width="734" height="231" loading="lazy" decoding="async" alt="Different Training Strategy" style="width: 80%; display: block; margin: auto;">
-                    <figcaption><strong>Figure 8:</strong> Comparison of Different Training Strategies.</figcaption>
-                </figure>
-            </d-figure>
-        </div>
-
-        <!-- Discussion Section -->
-        <div class="sub-section">
-            <h1 class="text">Discussion & Key Insights</h1>
-            <p class="text">
-                <strong>The "SFT Curse" in Visual Metaphor Reasoning</strong>
-            </p>
-            <p class="text">
-                Our analysis reveals a critical finding for reasoning-heavy visual tasks: <strong>SFT warmup is not only unnecessary but actively detrimental.</strong>
-            </p>
-            <ul class="text">
-                <li><strong>Entropy Collapse:</strong> Token entropy analysis shows that SFT causes severe entropy collapse (0.30) compared to the base model (1.33). This behavioral cloning traps the model in a narrow distribution, preventing it from exploring the broad solution space required for creative metaphor interpretation.</li>
-                <li><strong>"Talker" vs. "Thinker":</strong> SFT teaches the model to mimic the output format ("Talker") but fails to instill discriminative logic ("Thinker").</li>
-                <li><strong>Evaluation Bias:</strong> While SFT models may produce verbose outputs that bias LLM judges (inflating OSQ scores), they fail on objective discriminative benchmarks (TFQ/MCQ), indicating a illusion of competence.</li>
-            </ul>
-            <p class="text">
-                <strong>Conclusion:</strong> End-to-end RL (TFQ-GRPO) leverages high initial entropy for global optimization, proving superior for open-ended reasoning tasks.
-            </p>
-        </div>
-
-        <!-- Conclusion -->
-        <div id="conclusion" class="sub-section">
-            <h1 class="text">Conclusion</h1>
-            <p class="text">
-                To conclude, we present <strong>MetaphorStar</strong>, a pioneering framework that introduces visual reinforcement learning to the domain of image metaphor understanding. By establishing the TFQ paradigm and the TFQ-GRPO algorithm, we successfully bridge the gap between subjective visual interpretation and objective RL optimization.
-                <br><br>
-                Our release includes the MetaphorStar model family, the large-scale TFQ-Data, and the rigorous TFQ-Bench.
-                Crucially, our findings demonstrate that learning to reason about metaphors serves as a high-level cognitive workout, enhancing general visual reasoning capabilities. We hope our open-source contribution will inspire further research into reasoning-based visual learning and the cognitive depths of MLLMs.
-            </p>
-        </div>
-
-        <!-- Citation -->
-        <div class="sub-section">
-            <h1 class="text">Citation</h1>
-            <p class="text">If you use MetaphorStar in your research, please cite our <a href="https://openreview.net/forum?id=O2ZUx1KvnA">ICLR 2027 paper</a>.</p>
-            <div class="text bibtex-wrapper">
-                <button class="copy-button" type="button" onclick="copyBibtex(this)">Copy</button>
-<pre class="bibtex" id="bibtex">@inproceedings{zhang2027metaphorstar,
+    </div>
+    <p>Some SFT responses offered several conflicting readings. One might match the reference even when another contradicts the picture. A rubric that rewards detail may favor such answers, which could help explain the higher open-response scores.</p>
+    <details class="more"><summary>Where does uncertainty appear in the response?</summary>
+        <p>In these 7B examples, token entropy peaks around words that change the direction of an argument, including “but” and “therefore”. Token entropy within one answer is distinct from the training curves above.</p>
+        <figure>
+<a class="enlarge" href="assets/Visualization_of_token_entropy_full.webp" aria-label="Open full-size figure. Examples of token-level entropy during visual interpretation.">
+<img loading="lazy" decoding="async" width="1800" height="1440" src="assets/Visualization_of_token_entropy.webp" alt="Examples of token-level entropy during visual interpretation."></a>
+<figcaption>Token-level examples · <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=25">Fig. 8 ↗</a></figcaption></figure>
+    </details>
+    <h3>Ablations and controls</h3>
+    <details class="more" id="fig-data-scaling"><summary>Training set size and reward weight</summary>
+        <p>The main comparison uses Lite for every MetaphorStar model. Training 7B on the full training split raises strict accuracy to 84% on the 50-entry test. This is a separate scaling experiment.</p>
+        <table class=""><caption class="sr-only">7B training set scaling</caption>
+<thead><tr><th scope="col">Training split</th><th scope="col">TFQs</th><th scope="col">TFQ</th><th scope="col">MCQ</th><th scope="col">OSQ</th></tr></thead>
+<tbody>
+<tr><th scope="row">Small</th><td>~100</td><td>48%</td><td>64%</td><td>3.04</td></tr>
+<tr><th scope="row">Lite</th><td>984</td><td>70%</td><td>74%</td><td>3.22</td></tr>
+<tr><th scope="row">Full</th><td>13,607</td><td>84%</td><td>74%</td><td>3.48</td></tr>
+</tbody></table>
+        <p>Giving accuracy 30% of the reward yields 66% TFQ and 64% MCQ. The default 50% yields 70% and 74%. Without the format reward, the outputs could no longer be parsed reliably.</p>
+        <p class="links"><a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Table 8 ↗</a><a class="download" href="results/data-scaling.csv" download>Download CSV <span aria-hidden="true">↓</span></a></p>
+    </details>
+    <details class="more"><summary>True–false vs. multiple-choice rewards</summary>
+        <p>At 75 updates on the same 100 images, the six-option reward gives 40.4% strict accuracy on the 1,236-entry pool and 40% MCQ on the 50-item test. The true–false reward gives 71.9% and 74%. Each proposition checks a separate part of the interpretation. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=10">Table 10 ↗</a></p>
+    </details>
+    <details class="more" id="fig-arch-study"><summary>Other backbones</summary>
+        <p>Qwen3-VL-8B improves from 44% to 74% on TFQ and from 62% to 78% on MCQ. LLaVA-1.5-7B improves from 16% to 34% on MCQ. Its TFQ change from 0% to 6% is statistically inconclusive (p = 0.25). <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Section 6.4 ↗</a></p>
+    </details>
+    <details class="more"><summary>Prompt and image controls</summary>
+        <p>On the 1,236-entry pool, giving the base 7B model the same reasoning prompt changes strict accuracy from 39.4% to 39.8%. Training without images reaches 50.4%, 21.5 points below the full recipe. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=19">Tables 15–16 ↗</a></p>
+    </details>
+    <details class="more"><summary>Download high-resolution tables and figures</summary>
+        <p class="links"><a href="assets/TFQ_Data_Bench.png" download>Data splits ↓</a><a href="assets/Main_results.png" download>All 37 models ↓</a><a href="assets/General_results.png" download>Visual benchmarks ↓</a><a href="assets/Model_Scaling.png" download>Model scaling ↓</a><a href="assets/Data_Scaling.png" download>Data scaling ↓</a><a href="assets/Different_Architecture.png" download>Backbones ↓</a><a href="assets/Different_Training_Strategy.png" download>Training strategies ↓</a></p>
+    </details>
+    <div id="conclusion"><p>A fluent explanation can sound convincing even when it gets the ending of the comic wrong. Each true–false question points to a particular detail or inference we can check.</p></div>
+</section>
+<section id="citation">
+    <p class="section-label">07 &nbsp; Citation</p>
+<h2>Cite MetaphorStar</h2>
+    <p class="links"><a href="https://openreview.net/forum?id=O2ZUx1KvnA">ICLR 2027 · OpenReview ↗</a><a href="https://openreview.net/pdf?id=O2ZUx1KvnA">Paper PDF ↗</a><a href="https://arxiv.org/abs/2602.10575">Earlier preprint ↗</a></p>
+    <div class="bib"><button id="copy" type="button">Copy BibTeX</button><pre id="bibtex">@inproceedings{zhang2027metaphorstar,
   title     = {{MetaphorStar}: Image Metaphor Understanding and Reasoning with End-to-End Visual Reinforcement Learning},
   author    = {Zhang, Chenhao and Niu, Yazhe and Li, Hongsheng},
   booktitle = {The Fifteenth International Conference on Learning Representations},
   year      = {2027},
   url       = {https://openreview.net/forum?id=O2ZUx1KvnA}
-}</pre>
-            </div>
-            <p class="text citation-plain">
-                Chenhao Zhang, Yazhe Niu, and Hongsheng Li. MetaphorStar: Image Metaphor Understanding and Reasoning with End-to-End Visual Reinforcement Learning. <em>International Conference on Learning Representations</em> (ICLR), 2027.
-            </p>
-        </div>
-
-        <p style="text-align: center; font-size: small; color: gray; margin-top: 50px;">
-            This website is adapted from <a href="https://cambrian-mllm.github.io/" target="_blank">VISIONx @NYU</a>, licensed under <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
-        </p>
-
-    </d-article>
-    <script>
-        function copyBibtex(button) {
-            navigator.clipboard.writeText(document.getElementById('bibtex').textContent).then(function () {
-                button.textContent = 'Copied!';
-                setTimeout(function () { button.textContent = 'Copy'; }, 1500);
-            });
-        }
-    </script>
+}</pre></div>
+</section>
+</main>
+<footer><div class="wrap"><span>Adapted from <a href="https://cambrian-mllm.github.io/">VISIONx @ NYU</a> · <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span><a href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>
