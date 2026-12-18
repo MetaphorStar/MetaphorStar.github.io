@@ -8,9 +8,11 @@ Chenhao Zhang, Yazhe Niu and Hongsheng Li
 
 We turn a human interpretation of a picture into true–false claims about what is visible, what it implies and what a viewer might misread. **MetaphorGRPO** trains a vision-language model to judge one claim at a time. Its reward checks the answer and format, without a learned judge.
 
-[![The MetaphorStar training loop, Qwen3-VL-8B before and after training, 7B transfer and supervised warmup.](assets/MetaphorStar-Fig2.png)](assets/MetaphorStar-Fig2.pdf)
+[![The MetaphorStar training loop, Qwen3-VL-8B before and after training, MMMU test results at 7B and 32B, and the 7B warmup study.](assets/MetaphorStar-Fig2.png)](assets/MetaphorStar-Fig2.pdf)
 
-The pixel art adapts [Rémi Lascault’s comic](assets/frog-prince.jpg) from Figure 1, a held-out example. The five answers illustrate how the reward works. On **Qwen3-VL-8B**, strict accuracy rises from **44% to 74%**. In the separate **7B** transfer study, visual reasoning gains 3.1 points on average and visual understanding gains 0.3. [Tables 5 and 6](https://openreview.net/pdf?id=O2ZUx1KvnA#page=6) give the full comparison.
+[Rémi Lascault’s comic](assets/frog-prince.jpg) is the held-out example in Figure 1. The five sample answers illustrate the reward. **MetaphorBench-Lite** tests 50 entries. **High-Level Bench-EN** asks about those same entries using multiple choice and open responses. Of the 1,434 entries in the Full pool, [1,236 are held out](https://openreview.net/pdf?id=O2ZUx1KvnA#page=7) from Lite training.
+
+On **Qwen3-VL-8B**, strict accuracy rises from **44% to 74%**. In a separate experiment with Qwen2.5-VL, **MMMU (test)** rises from 42.0 to 48.8 at 7B and from 33.6 to 49.8 at 32B. At 7B, the average gain is 3.1 points across ten visual reasoning scores and 0.3 across fourteen visual understanding scores. [Tables 5 and 6](https://openreview.net/pdf?id=O2ZUx1KvnA#page=6) give the full comparison.
 
 [PDF](assets/MetaphorStar-Fig2.pdf) · [4K PNG](assets/MetaphorStar-Fig2.png) · [Original Figure 2](https://openreview.net/pdf?id=O2ZUx1KvnA#page=4)
 
