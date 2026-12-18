@@ -252,6 +252,10 @@ footer .wrap { justify-content:space-between; flex-wrap:wrap; gap:12px; max-widt
 
 /* Figure 2 is a single paper figure on wide screens. Narrow screens use panel-level scroll stops. */
 figure.method-figure { max-width:896px }
+@media screen and (min-width:976px) {
+    figure.method-figure { width:min(92vw,1096px); max-width:none; margin-inline:calc(50% - min(46vw,548px)) }
+    figure.method-figure figcaption { max-width:896px; margin-inline:auto }
+}
 .method-scroll .enlarge { position:relative }
 .method-scroll .enlarge:focus-visible { outline-offset:-4px }
 .enhanced .method-steps, .method-scroll .enlarge > span { display:none }
@@ -264,16 +268,41 @@ figure.method-figure { max-width:896px }
         .method-scroll .enlarge { display:flex; width:100%; align-items:stretch; text-decoration:none }
         .method-scroll .enlarge picture { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
         .method-scroll .enlarge > span { flex:0 0 100%; display:grid; align-content:center; scroll-snap-align:center; background:#fff; padding-block:6px }
-        .method-scroll .enlarge > span:not(.snap-study)::before { content:""; width:100%; aspect-ratio:var(--panel) / 575; background-image:url("../../assets/MetaphorStar-Fig2.webp"); background-repeat:no-repeat; background-size:calc(128000% / var(--panel)) auto; background-position:var(--edge) top }
-        .snap-data { --panel:406; --edge:left }
-        .snap-train { --panel:463; --edge:50.43%; mask-image:linear-gradient(to left,transparent,#000 3%) }
-        .snap-test { --panel:399; --edge:right; mask-image:linear-gradient(to right,transparent,#000 3%) }
-        .method-scroll .enlarge > .snap-study { color:#172c48; padding:16px; gap:20px; font-size:clamp(14px,4vw,17px); line-height:1.48 }
-        .snap-study > b { font-size:1.16em }
+        /* Original 960 × 540 pt canvas. The top panels stop at the rule at y=434. */
+        .method-scroll .snap-data::before, .method-scroll .snap-train::before {
+            content:""; width:100%; aspect-ratio:var(--panel) / 430;
+            background:url("../../assets/MetaphorStar-Fig2.webp?v=3") var(--edge) top no-repeat;
+            background-size:calc(96000% / var(--panel)) auto;
+        }
+        .snap-data { --panel:276; --edge:left }
+        .snap-train { --panel:309; --edge:43.01075% }
+        /* Omit the inter-panel connector where training is displayed on its own. */
+        .method-scroll .snap-train::before { clip-path:polygon(0 0,100% 0,100% 30%,84.15% 30%,84.15% 32.2%,100% 32.2%,100% 100%,0 100%) }
+        .test-prob { white-space:nowrap }
+        .method-scroll .enlarge > :is(.snap-study,.snap-test) {
+            color:#252240; padding:clamp(10px,3.6vw,19px); gap:10px;
+            font-size:clamp(14px,3.95vw,17px); line-height:1.38; font-variant-numeric:tabular-nums;
+        }
+        .method-scroll .enlarge > .snap-study { gap:20px }
+        .snap-study > b, .snap-test > b { font:700 1.32em/1.15 "Times New Roman",serif; color:#252240 }
+        .snap-test > b { display:flex; align-items:center; gap:.32em }
+        .snap-test > b::before {
+            content:""; flex:0 0 1.3em; height:1.3em;
+            background:url("../../assets/MetaphorStar-Fig2.webp?v=3") 64.625% .78125% / 3000% auto no-repeat;
+        }
+        .snap-test > strong { color:#513499 }
+        .snap-test > strong:last-of-type { color:#006653 }
+        .compact-backbone, .compact-transfer { display:grid; text-align:center; line-height:1.25; gap:1px }
+        .compact-backbone { grid-template-columns:1.1fr .8fr 1fr }
+        .compact-transfer { grid-template-columns:repeat(2,minmax(0,1fr)); font-size:clamp(13px,3.75vw,16px) }
+        .compact-backbone > *, .compact-transfer > * { padding:6px 1px; background:#f7f5ff }
+        .compact-backbone > :nth-child(-n+3) { background:#ebe5ff; color:#513499 }
+        .compact-transfer > * { background:#f1faf6 }
+        .compact-transfer > b { color:#006653; background:#d9f4e9 }
         .compact-study { display:grid; grid-template-columns:1.08fr 1fr 1fr; text-align:center; font-variant-numeric:tabular-nums }
         .compact-study > * { padding:9px 2px; border-bottom:1px solid white }
         .compact-study > :nth-child(3n+1) { text-align:left; font-weight:600 }
-        .compact-study > :nth-child(3n+2) { color:#91371f; background:#fde8de }
-        .compact-study > :nth-child(3n) { color:#046658; background:#def5ec }
+        .compact-study > :nth-child(3n+2) { color:#91371f; background:#ffe6d9 }
+        .compact-study > :nth-child(3n) { color:#046658; background:#d9f4e9 }
     }
 }

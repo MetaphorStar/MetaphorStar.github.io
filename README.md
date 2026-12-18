@@ -8,9 +8,11 @@ Chenhao Zhang, Yazhe Niu and Hongsheng Li
 
 We turn a human interpretation of a picture into true–false claims about what is visible, what it implies and what a viewer might misread. **MetaphorGRPO** trains a vision-language model to judge one claim at a time. Its reward checks the answer and format, without a learned judge.
 
-[![A worked example of MetaphorGRPO, from a visual metaphor to five rewards](assets/MetaphorStar-Fig2.png)](assets/MetaphorStar-Fig2.pdf)
+[![The MetaphorStar training loop, Qwen3-VL-8B before and after training, 7B transfer and supervised warmup.](assets/MetaphorStar-Fig2.png)](assets/MetaphorStar-Fig2.pdf)
 
-The comic is a held-out example from Figure 1. Five illustrative responses explain the reward, and the training comparison uses Table 9 and Section 6.5. [PDF](assets/MetaphorStar-Fig2.pdf) · [4K PNG](assets/MetaphorStar-Fig2.png) · [Original Figure 2](https://openreview.net/pdf?id=O2ZUx1KvnA#page=4)
+The pixel art adapts [Rémi Lascault’s comic](assets/frog-prince.jpg) from Figure 1, a held-out example. The five answers illustrate how the reward works. On **Qwen3-VL-8B**, strict accuracy rises from **44% to 74%**. In the separate **7B** transfer study, visual reasoning gains 3.1 points on average and visual understanding gains 0.3. [Tables 5 and 6](https://openreview.net/pdf?id=O2ZUx1KvnA#page=6) give the full comparison.
+
+[PDF](assets/MetaphorStar-Fig2.pdf) · [4K PNG](assets/MetaphorStar-Fig2.png) · [Original Figure 2](https://openreview.net/pdf?id=O2ZUx1KvnA#page=4)
 
 ## Explore the results
 

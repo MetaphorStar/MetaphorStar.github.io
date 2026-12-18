@@ -63,7 +63,7 @@
     <meta name="twitter:description" content="MetaphorStar trains vision-language models to interpret visual metaphors. With 984 true–false statements, the 7B model improves from 28% to 70% on MetaphorBench." />
 
     <link rel="preload" as="image" href="./assets/Teaser_new.webp" fetchpriority="high">
-    <link rel="stylesheet" href="./static/css/style.css?v=iclr27-2">
+    <link rel="stylesheet" href="./static/css/style.css?v=iclr27-3">
     <script defer src="./static/js/paper.js?v=iclr27-2"></script>
 </head>
 <body id="top">
@@ -135,12 +135,30 @@
             <button type="button" aria-pressed="false" aria-controls="method-scroll">7B study</button>
         </div>
         <div class="method-scroll" id="method-scroll">
-            <a class="enlarge" href="assets/MetaphorStar-Fig2.png" aria-label="Open the complete method diagram at full resolution">
+            <a class="enlarge" href="assets/MetaphorStar-Fig2.png?v=3" aria-label="Open the complete method diagram at full resolution">
                 <picture>
-                    <source type="image/webp" srcset="assets/MetaphorStar-Fig2.webp">
-                    <img loading="lazy" decoding="async" width="3840" height="2160" src="assets/MetaphorStar-Fig2.png" alt="Data construction, reinforcement learning with groups of five responses and evaluation. With supervised warmup, 7B policy entropy falls from 1.23 to 0.29. Strict accuracy falls from 70% to 56%.">
+                    <source type="image/webp" srcset="assets/MetaphorStar-Fig2.webp?v=3">
+                    <img loading="lazy" decoding="async" width="3840" height="2160" src="assets/MetaphorStar-Fig2.png?v=3" alt="A pixel-art adaptation of the held-out comic illustrates two true–false claims. MetaphorGRPO scores five responses to one prompt. Strict accuracy rises from 44% to 74% on Qwen3-VL-8B. In a separate 7B transfer study, reasoning improves by 3.1 points on average and visual understanding by 0.3. At 7B, supervised warmup lowers entropy and accuracy on both closed-ended tasks.">
                 </picture>
-                <span class="snap-data"></span><span class="snap-train"></span><span class="snap-test"></span>
+                <span class="snap-data"></span><span class="snap-train"></span><span class="snap-test" aria-hidden="true">
+                    <b>(c) Evaluation and transfer</b>
+                    <span>We test all three formats on 50 entries from 44 images. Each entry has 8–10 true–false claims. All must be correct.</span>
+                    <strong>Qwen3-VL-8B + MetaphorGRPO</strong>
+                    <span class="compact-backbone">
+                        <b>Task</b><b>Base</b><b>Trained</b>
+                        <span>TFQ (p &lt; .05)</span><span>44%</span><b>74%</b>
+                        <span>MCQ</span><span>62%</span><b>78%</b>
+                        <span>OSQ / 5</span><span>3.12</span><b>3.64</b>
+                    </span>
+                    <strong>Transfer at 7B</strong>
+                    <span>Accuracy rises by 7.8 points on GoFigure and 8.9 on CII-Bench (both <span class="test-prob">p &lt; 0.001</span>).</span>
+                    <span class="compact-transfer">
+                        <b>Reasoning</b><b>Understanding</b>
+                        <span>Mean (10) <b>+3.1</b></span><span>Mean (14) <b>+0.3</b></span>
+                        <span>MathVerse +6.2</span><span>OCRBench +2.2</span>
+                        <span>LogicVista +3.1</span><span>MMVet-Hard +1.7</span>
+                    </span>
+                </span>
                 <span class="snap-study" aria-hidden="true"><b>(d) SFT warmup vs. direct RL</b>
                     <span class="compact-study">
                         <span>7B model</span><b>SFT → RL</b><b>Direct RL</b>
@@ -153,8 +171,8 @@
                 </span>
             </a>
         </div>
-        <figcaption>The comic in this redraw of <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=4">Fig. 2 ↗</a> is a held-out example from Fig. 1. The five responses illustrate the reward rule. The 7B scores come from <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Table 9 ↗</a>.</figcaption>
-        <div class="figure-links"><a href="assets/MetaphorStar-Fig2.pdf">PDF</a><a href="assets/MetaphorStar-Fig2.png" download>4K PNG ↓</a><a href="assets/metaphorgrpo.jpg">Original figure</a></div>
+        <figcaption>The pixel art adapts Rémi Lascault’s <a href="assets/frog-prince.jpg">held-out comic</a>. Five sample answers illustrate how <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=4">MetaphorGRPO ↗</a> assigns rewards. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=6">Tables 5–6 ↗</a> report the 8B results and 7B transfer scores. The <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">bottom panel ↗</a> isolates the effect of SFT warmup.</figcaption>
+        <div class="figure-links"><a href="assets/MetaphorStar-Fig2.pdf?v=3">PDF</a><a href="assets/MetaphorStar-Fig2.png?v=3" download>4K PNG ↓</a><a href="assets/metaphorgrpo.jpg">Original figure</a></div>
     </figure>
     <div class="recipe">
         <div><h3>Write the statements</h3><p>Several vision-language models use the image description and a human interpretation to propose statements. We cross-check the labels and review them by hand.</p></div>
