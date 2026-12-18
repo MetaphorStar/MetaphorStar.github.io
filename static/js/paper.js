@@ -38,7 +38,9 @@ for (const control of document.querySelectorAll('[data-switch]')) {
         views.forEach(view => { view.hidden = view.dataset.index !== selected.dataset.option; });
     };
     options.forEach(option => option.addEventListener('click', () => toggle(option)));
-    toggle(options.find(b => b.getAttribute('aria-pressed') === 'true'));
+    const startWithQuiz = control.dataset.switch === 'comic' && (location.hash === '#comic-quiz' ||
+        (window.matchMedia('(max-width: 680px)').matches && location.hash !== '#fig-teaser'));
+    toggle(startWithQuiz ? options[1] : options.find(b => b.getAttribute('aria-pressed') === 'true'));
 }
 
 const copy = document.getElementById('copy');
@@ -83,6 +85,10 @@ refreshNav();
 function openAnchor() {
     const target = document.getElementById(location.hash.slice(1));
     if (target && target.tagName === 'DETAILS') target.open = true;
+    if (target && target.dataset.panel === 'comic') {
+        document.querySelector('[data-switch="comic"] [data-option="' + target.dataset.index + '"]').click();
+        target.scrollIntoView({block: 'start'});
+    }
 }
 window.addEventListener('hashchange', openAnchor);
 openAnchor();

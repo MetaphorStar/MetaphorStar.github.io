@@ -6,6 +6,12 @@
 
 Chenhao Zhang, Yazhe Niu and Hongsheng Li
 
+[Figures and tables](https://metaphorstar.github.io/figures.html) · [Download the complete collection](assets/MetaphorStar-Figures-and-Tables.pdf)
+
+[![The frog stays a frog. A heart above the pair suggests affection. Four true–false questions separate perception from interpretation. Comic by Rémi Lascault.](assets/Teaser.png)](assets/MetaphorStar-Fig1.pdf)
+
+[Figure 1 · PDF](assets/MetaphorStar-Fig1.pdf) · [4K PNG](assets/Teaser.png) · [All 18 statements](assets/tables/MetaphorStar-Table21.pdf) · [Try the questions](https://metaphorstar.github.io/#comic-quiz)
+
 We turn a human interpretation of a picture into true–false claims about what is visible, what it implies and what a viewer might misread. **MetaphorGRPO** trains a vision-language model to judge one claim at a time. Its reward checks the answer and format, without a learned judge.
 
 [![The MetaphorStar training loop, Qwen3-VL-8B before and after training, MMMU test results at 7B and 32B, and the 7B warmup study.](assets/MetaphorStar-Fig2.png)](assets/MetaphorStar-Fig2.pdf)
@@ -18,7 +24,7 @@ On **Qwen3-VL-8B**, strict accuracy rises from **44% to 74%**. In a separate exp
 
 ## Explore the results
 
-- [Try the comic](https://metaphorstar.github.io/#motivation) and inspect three labeled claims from the paper.
+- [Try the comic](https://metaphorstar.github.io/#motivation) and inspect four labeled claims from the paper.
 - [Check the data splits](https://metaphorstar.github.io/#data) and download the [3B, 7B and 32B models](https://metaphorstar.github.io/#models).
 - [Compare 37 models](https://metaphorstar.github.io/#experiments) on true–false judgments, six-way selection and open responses.
 - [Inspect the ablations](https://metaphorstar.github.io/#analysis) on supervised warmup, training set size, reward design and backbones.
@@ -35,6 +41,8 @@ The main 7B run uses 984 propositions from 100 images. Strict accuracy rises fro
 | Table 6 | [Visual benchmarks](results/visual-benchmarks.csv) | 10 reasoning and 14 understanding scores |
 | Table 8 | [Training data](results/data-scaling.csv) | Separate 7B scaling runs |
 | Table 9 and §6.5 | [Training strategies](results/training-strategies.csv) | 7B accuracy, open-response scores and policy entropy |
+
+[All 21 tables as JSON](results/tables.json) · [Reported changes including the overall mean](results/visual-reported.csv) · [Significance bounds](results/significance.csv)
 
 ## Site maintenance
 

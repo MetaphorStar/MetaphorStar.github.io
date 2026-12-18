@@ -45,26 +45,26 @@
         "url": "https://metaphorstar.github.io/",
         "sameAs": ["https://openreview.net/forum?id=O2ZUx1KvnA", "https://arxiv.org/abs/2602.10575"],
         "identifier": "arXiv:2602.10575",
-        "image": "https://metaphorstar.github.io/assets/og_image.jpg"
+        "image": "https://metaphorstar.github.io/assets/og_image.jpg?v=5"
     }
     </script>
 
     <!-- Open Graph -->
     <meta property="og:url" content="https://metaphorstar.github.io/" />
-    <meta property="og:image" content="https://metaphorstar.github.io/assets/og_image.jpg" />
+    <meta property="og:image" content="https://metaphorstar.github.io/assets/og_image.jpg?v=5" />
     <meta property="og:title" content="MetaphorStar | ICLR 2027" />
     <meta property="og:description" content="MetaphorStar trains vision-language models to interpret visual metaphors. With 984 true–false statements, the 7B model improves from 28% to 70% on MetaphorBench." />
 
     <!-- Twitter -->
     <meta name="twitter:url" content="https://metaphorstar.github.io/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://metaphorstar.github.io/assets/og_image.jpg" />
+    <meta name="twitter:image" content="https://metaphorstar.github.io/assets/og_image.jpg?v=5" />
     <meta name="twitter:title" content="MetaphorStar | ICLR 2027" />
     <meta name="twitter:description" content="MetaphorStar trains vision-language models to interpret visual metaphors. With 984 true–false statements, the 7B model improves from 28% to 70% on MetaphorBench." />
 
     <link rel="preload" as="image" href="./assets/Teaser_new.webp" fetchpriority="high">
-    <link rel="stylesheet" href="./static/css/style.css?v=iclr27-4">
-    <script defer src="./static/js/paper.js?v=iclr27-2"></script>
+    <link rel="stylesheet" href="./static/css/style.css?v=iclr27-5">
+    <script defer src="./static/js/paper.js?v=iclr27-5"></script>
 </head>
 <body id="top">
 <a href="#motivation" class="skip">Skip to the research</a>
@@ -83,6 +83,7 @@
                 <a href="https://github.com/MING-ZCH/MetaphorStar">Code</a>
                 <a href="#models">Models</a>
                 <a href="#data">Data</a>
+                <a href="figures.html">Figures</a>
                 <a href="https://arxiv.org/abs/2602.10575">arXiv</a>
             </div>
         </div>
@@ -107,21 +108,36 @@
 <section id="motivation">
     <p class="section-label">01 &nbsp; Motivation</p>
 <h2>What changed after the kiss?</h2>
-    <p>In the fairy tale, a kiss turns the frog into a prince. In this comic, the frog stays a frog. Spots appear on the princess’s face instead. What does the little red heart tell us?</p>
-    <div class="case">
+    <p>A princess kisses a frog. If you know the fairy tale, you might expect a prince in the last panel. What does the drawing actually show, and what does the little red heart suggest?</p>
+    <div class="example-switch">
+        <div class="segment" data-switch="comic" role="group" aria-label="Explore the comic">
+            <button type="button" data-option="paper" aria-pressed="true" aria-controls="fig-teaser">Figure 1</button>
+            <button type="button" data-option="quiz" aria-pressed="false" aria-controls="comic-quiz">Try the questions</button>
+        </div>
+    </div>
+    <figure class="diagram wide-art" id="fig-teaser" data-panel="comic" data-index="paper">
+        <a class="enlarge" href="assets/Teaser.png?v=5" aria-label="Open Figure 1 at full resolution">
+            <img loading="lazy" decoding="async" width="2112" height="1188" src="assets/MetaphorStar-Fig1.webp?v=5" alt="A princess kisses a frog that never turns into a prince. The four labeled claims test perception, implication and plausible misreadings of the heart in the final panel.">
+        </a>
+        <figcaption>Comic © Rémi Lascault. Four original questions from two entries that share this image. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=2">Fig. 1 ↗</a></figcaption>
+
+    </figure>
+    <div class="case" id="comic-quiz" data-panel="comic" data-index="quiz">
         <figure>
 <a class="enlarge" href="assets/frog-prince.jpg" aria-label="Open full-size figure. The princess kisses a frog. In the last panel she has spots on her face and a red heart floats between them.">
 <img loading="lazy" decoding="async" width="855" height="624" src="assets/frog-prince.jpg" alt="The princess kisses a frog. In the last panel she has spots on her face and a red heart floats between them."></a>
 <figcaption>Comic © Rémi Lascault · <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=2">Fig. 1 ↗</a></figcaption></figure>
         <div class="questions">
             <p class="mini">Which claims fit the comic?</p>
-            <details><summary>The frog turns into a prince.</summary><p><b>False.</b> The last panel shows the same frog in her hands.</p></details>
-            <details><summary>The princess is disappointed that the frog did not change.</summary><p><b>False.</b> The reference finds no evidence for disappointment. The heart suggests affection.</p></details>
-            <details><summary>Affection can survive a broken fairy-tale promise.</summary><p><b>True.</b> The expected transformation never happens, yet the heart remains.</p></details>
-            <p class="note">Select a statement to see its label and the evidence. Adapted from <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=26">Table 21 ↗</a></p>
+            <details><summary>The frog turns into a prince.</summary><p><b class="false">False.</b> The last panel shows the same frog in her hands.</p></details>
+            <details><summary>The kiss is a reference to The Frog Prince.</summary><p><b class="true">True.</b> The crown, the frog and the kiss all point to the familiar fairy tale.</p></details>
+            <details><summary>The princess is disappointed that the frog did not change.</summary><p><b class="false">False.</b> The heart above the pair suggests affection. The comic gives us no clear sign of disappointment.</p></details>
+            <details><summary>The princess can still love the frog without a transformation.</summary><p><b class="true">True.</b> The expected transformation never happens, yet the heart remains.</p></details>
+            <p class="note">Select a statement to reveal the evidence. Adapted from <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=26">Table 21 ↗</a></p>
         </div>
     </div>
-    <p>A model might recognize the fairy tale and still get the ending wrong. Scoring its whole explanation at once makes it hard to tell where it went wrong. We check what the model saw and what it inferred separately.</p>
+    <div class="figure-links"><a href="assets/MetaphorStar-Fig1.pdf">PDF</a><a href="assets/Teaser.png?v=5" download="MetaphorStar-Fig1.png">4K PNG ↓</a><a href="figures.html#tab21">All 18 statements</a><a href="figures.html#fig1">All figures &amp; tables →</a></div>
+    <p>A model can name the heart and still mistake affection for disappointment. A single score for a long explanation would hide that error. We test what the model sees and what it infers separately.</p>
 </section>
 <section id="method">
     <p class="section-label">02 &nbsp; Method</p>
@@ -183,7 +199,7 @@
             </a>
         </div>
         <figcaption>Rémi Lascault’s <a href="assets/frog-prince.jpg">comic</a> was held out for evaluation. Five sample responses illustrate the <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=4">reward rule ↗</a>. See <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=6">Tables 5–6 ↗</a> for the 8B and transfer results and <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Table 9 ↗</a> for the 7B warmup study.</figcaption>
-        <div class="figure-links"><a href="assets/MetaphorStar-Fig2.pdf?v=4">PDF</a><a href="assets/MetaphorStar-Fig2.png?v=4" download>4K PNG ↓</a><a href="assets/metaphorgrpo.jpg">Original figure</a></div>
+        <div class="figure-links"><a href="assets/MetaphorStar-Fig2.pdf?v=4">PDF</a><a href="assets/MetaphorStar-Fig2.png?v=4" download>4K PNG ↓</a><a href="figures.html#fig2">All figures &amp; tables →</a></div>
     </figure>
     <div class="recipe">
         <div><h3>Write the statements</h3><p>Several vision-language models use the image description and a human interpretation to propose statements. We cross-check the labels and review them by hand.</p></div>
@@ -206,6 +222,7 @@
 <tr><th scope="row"><a href="https://huggingface.co/datasets/MING-ZCH/TFQ-Bench-Full">MetaphorBench-Full ↗</a><small>Complete pool</small></th><td>1,434</td><td>1,222</td><td>14,099</td></tr>
 </tbody></table>
     </div>
+    <p class="links"><a href="figures.html#tab2">Split statistics →</a><a href="figures.html#tab3">Example statements →</a></p>
     <p class="note">Follow a split name to its original Hugging Face release. MetaphorBench-Full contains training examples. For models trained on Lite, the paper separately reports a larger image-disjoint evaluation on 1,236 entries.</p>
     <details class="more"><summary>How were the test labels checked?</summary>
         <p>Three annotators independently checked all 492 statements. Mean pairwise agreement was at least 98%. Exact and perceptual image hashes found no overlap between the 44 test images and the 1,178 distinct images in MetaphorQA-Full.</p>
@@ -228,16 +245,29 @@
     </div>
     <p class="note">Select a checkpoint to open its model card. All three formats use the same 50 held-out entries.</p>
     <details class="more"><summary>Compare all three model sizes</summary>
-        <figure>
-<a class="enlarge" href="assets/Model_Scaling.webp" aria-label="Open full-size figure. Across 3B, 7B and 32B, trained models improve on all three question formats.">
-<img loading="lazy" decoding="async" width="1680" height="1035" src="assets/Model_Scaling.webp" alt="Across 3B, 7B and 32B, trained models improve on all three question formats."></a>
-<figcaption>Model scaling, redrawn from <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Fig. 4 ↗</a></figcaption></figure>
+        <figure class="diagram">
+        <a class="enlarge" href="assets/Model_Scaling.png?v=5" aria-label="Open Figure 4 at full resolution">
+            <img loading="lazy" decoding="async" width="2112" height="887" src="assets/Model_Scaling.webp?v=5" alt="Strict TFQ, MCQ and OSQ improve after MetaphorGRPO at all three Qwen2.5-VL model sizes, from 3B to 32B.">
+        </a>
+        <figcaption>Scores before and after training on the same 984 statements. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Fig. 4 ↗</a></figcaption>
+        <div class="figure-links"><a href="assets/MetaphorStar-Fig4.pdf">PDF</a><a href="assets/Model_Scaling.png?v=5" download="MetaphorStar-Fig4.png">4K PNG ↓</a><a href="figures.html#fig4">All figures &amp; tables →</a></div>
+    </figure>
     </details>
     <div class="metrics">
         <p><b>TFQ · True–false</b>All statements in an entry must be correct. Getting nine out of ten earns zero for that entry.</p>
         <p><b>MCQ · Multiple choice</b>Choose one of six readings on High-Level Bench-EN. The score is the percentage of correct choices.</p>
         <p><b>OSQ · Open response</b>GPT-4o grades each response three times against the human reference. We report the mean on a 1–5 scale.</p>
     </div>
+    <details class="more" id="fig-rubric"><summary>How does the judge score open responses?</summary>
+        <p>The rubric covers visible details, emotion, context, rhetorical devices and the implied meaning. Below are the five rating levels and the prompt used for evaluation.</p>
+        <figure class="diagram">
+        <a class="enlarge" href="assets/MetaphorStar-Fig6.png?v=5" aria-label="Open Figure 6 at full resolution">
+            <img loading="lazy" decoding="async" width="2304" height="3614" src="assets/MetaphorStar-Fig6.webp?v=5" alt="Five assessment dimensions, the full one-to-five rating scale and the GPT-4o judge prompt for open responses.">
+        </a>
+        <figcaption>Open-response rubric and judge prompt from Zhang and Niu (2025). <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=20">Fig. 6 ↗</a></figcaption>
+        <div class="figure-links"><a href="assets/MetaphorStar-Fig6.pdf">PDF</a><a href="assets/MetaphorStar-Fig6.png?v=5" download="MetaphorStar-Fig6.png">4K PNG ↓</a><a href="figures.html#fig6">All figures &amp; tables →</a></div>
+    </figure>
+    </details>
 </section>
 <section id="experiments">
     <p class="section-label">05 &nbsp; Results</p>
@@ -289,6 +319,7 @@
             </tbody>
         </table>
         <p class="note"><b class="key">Best observed score</b> in each column. The 74% vs. 70% TFQ gap over Qwen3.8-Max amounts to two entries and is statistically inconclusive (McNemar p ≥ 0.50). The small OSQ gap also falls within sampling noise. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=23">Table 19 ↗</a></p>
+        <p class="links"><a href="figures.html#tab5">Main table · 19 models</a><a href="figures.html#tab19">Full table · 37 models</a><a href="figures.html#tab13">Paired tests</a></p>
     </div>
     <h3>A larger test with 1,236 held-out items</h3>
     <p>MetaphorStar-7B answers <b>96.0%</b> of the 12,165 statements correctly. Requiring every statement in an item to be correct brings its score to <b>71.9%</b>, up from 39.4% for the base model.</p>
@@ -306,16 +337,19 @@
 <div class="bar-group"><b>32B</b><div class="bars"><span style="--w:92.4%" class="base"></span><span style="--w:96.8%"></span></div><span class="range">92.4 <i>→</i> <strong>96.8%</strong></span></div>
 </div>
     </div>
-    <p class="links"><a class="download" href="results/held-out.csv" download>Download CSV <span aria-hidden="true">↓</span></a><a href="https://github.com/MING-ZCH/MetaphorStar/tree/main/evaluation">Evaluation protocol ↗</a></p>
+    <p class="links"><a class="download" href="results/held-out.csv" download>Download CSV <span aria-hidden="true">↓</span></a><a href="figures.html#tab7">Table 7</a><a href="https://github.com/MING-ZCH/MetaphorStar/tree/main/evaluation">Evaluation protocol ↗</a></p>
     <h3>How much does the image matter?</h3>
     <p>We kept the statements and changed only the images on GoFigure. MetaphorStar-7B scored <b>80.8%</b> with the right image, <b>62.6%</b> without an image and <b>54.4%</b> with a mismatched image. Chance is 50%.</p>
-    <figure class="diagram">
-<a class="enlarge" href="assets/external-transfer.png" aria-label="Open full-size figure. GoFigure and CII-Bench transfer scores, plus tests with matched, missing and shuffled images.">
-<img loading="lazy" decoding="async" width="1940" height="1110" src="assets/external-transfer.png" alt="GoFigure and CII-Bench transfer scores, plus tests with matched, missing and shuffled images."></a>
-<figcaption>GoFigure measures accuracy on 2,556 English claims. CII-Bench uses 800 Chinese multiple-choice questions. Neither dataset was used for training. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=8">Fig. 3 ↗</a></figcaption></figure>
+    <figure class="diagram wide-art">
+        <a class="enlarge" href="assets/external-transfer.png?v=5" aria-label="Open Figure 3 at full resolution">
+            <img loading="lazy" decoding="async" width="2112" height="985" src="assets/external-transfer.webp?v=5" alt="GoFigure and CII-Bench results, with paired, missing and shuffled images on GoFigure. The respective chance levels are 50% and 16.7%.">
+        </a>
+        <figcaption>GoFigure uses 2,556 English claims, with a 50% chance level. CII-Bench uses 800 Chinese six-way questions, with a 16.7% chance level. Neither benchmark was used in training. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=8">Fig. 3 ↗</a></figcaption>
+        <div class="figure-links"><a href="assets/MetaphorStar-Fig3.pdf">PDF</a><a href="assets/external-transfer.png?v=5" download="MetaphorStar-Fig3.png">4K PNG ↓</a><a href="figures.html#fig3">All figures &amp; tables →</a></div>
+    </figure>
     <p>Despite training on English statements only, 7B also improves from <b>42.5% to 51.4%</b> on CII-Bench. <a class="download" href="results/external.csv" download>Download CSV <span aria-hidden="true">↓</span></a></p>
     <div id="fig-general-results">
-        <h3>Transfer to visual reasoning</h3>
+        <h3>Transfer to visual reasoning and understanding</h3>
         <p>On <b>MMMU (test)</b>, the 7B model gains <b>6.8 points</b> (42.0 → 48.8) and the 32B model gains <b>16.2</b> (33.6 → 49.8). Across ten reasoning scores from nine benchmarks, 7B gains 3.1 points on average, including 6.2 on MathVerse and 3.1 on LogicVista. Its average gain across fourteen visual understanding scores is 0.3 points.</p>
         <table class=""><caption class="sr-only">Average benchmark scores before and after training</caption>
 <thead><tr><th scope="col">Model size</th><th scope="col">Reasoning</th><th scope="col">Understanding</th></tr></thead>
@@ -355,9 +389,10 @@
 <tr><th scope="row">HallusionBench</th><td>46.3 → 46.5</td><td>51.7 → 49.9</td><td>56.7 → 55.3</td></tr>
 <tr><th scope="row">MMVet-Hard</th><td>50.7 → 50.2</td><td>52.9 → 54.6</td><td>64.0 → 59.6</td></tr>
 <tr><th scope="row"><b>Understanding avg.</b></th><td>67.2 → 67.3</td><td>72.4 → 72.7</td><td>75.1 → 75.1</td></tr>
+<tr><th scope="row"><b>Overall avg.</b></th><td>49.4 → 49.7</td><td>55.7 → 57.2</td><td>59.6 → 60.9</td></tr>
 </tbody></table>
         </details>
-        <p class="links"><a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=6">Table 6 ↗</a><a class="download" href="results/visual-benchmarks.csv" download>Download CSV <span aria-hidden="true">↓</span></a></p>
+        <p class="links"><a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=6">Table 6 ↗</a><a href="figures.html#tab6">All reported changes</a><a class="download" href="results/visual-benchmarks.csv" download>Score CSV <span aria-hidden="true">↓</span></a></p>
     </div>
 </section>
 <section id="analysis">
@@ -373,13 +408,16 @@
 <tr><th scope="row">SFT → MetaphorGRPO</th><td>56%</td><td>28%</td><td>3.66</td><td>0.29</td></tr>
 <tr><th scope="row">MetaphorGRPO</th><td>70%</td><td>74%</td><td>3.22</td><td>1.23</td></tr>
 </tbody></table>
-        <p class="links"><a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Table 9 ↗</a><a class="download" href="results/training-strategies.csv" download>Download CSV <span aria-hidden="true">↓</span></a></p>
+        <p class="links"><a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Table 9 ↗</a><a href="figures.html#tab9">All training strategies</a><a class="download" href="results/training-strategies.csv" download>Download CSV <span aria-hidden="true">↓</span></a></p>
     </div>
     <div class="split-panel" id="fig-token-entropy">
-        <figure>
-<a class="enlarge" href="assets/policy-entropy.jpg" aria-label="Open full-size figure. Direct RL maintains higher policy entropy across training steps than RL after supervised warmup.">
-<img loading="lazy" decoding="async" width="2686" height="1568" src="assets/policy-entropy.jpg" alt="Direct RL maintains higher policy entropy across training steps than RL after supervised warmup."></a>
-<figcaption>Policy entropy during RL after SFT (orange) and during direct RL (blue). <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Fig. 5 ↗</a></figcaption></figure>
+        <figure class="entropy-art">
+        <a class="enlarge" href="assets/MetaphorStar-Fig5.png?v=5" aria-label="Open Figure 5 at full resolution">
+            <img loading="lazy" decoding="async" width="2304" height="1754" src="assets/MetaphorStar-Fig5.webp?v=5" alt="At 7B, policy entropy goes from 1.33 to 1.23 with direct RL and from 0.30 to 0.29 when RL follows supervised warmup.">
+        </a>
+        <figcaption>The blue curve shows direct RL. The orange curve shows RL after supervised warmup. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Fig. 5 ↗</a></figcaption>
+        <div class="figure-links"><a href="assets/MetaphorStar-Fig5.pdf">PDF</a><a href="assets/MetaphorStar-Fig5.png?v=5" download="MetaphorStar-Fig5.png">4K PNG ↓</a><a href="figures.html#fig5">All figures &amp; tables →</a></div>
+    </figure>
         <div>
             <h3>The “SFT Curse”</h3>
             <p>Policy entropy falls to <b>0.30</b> after SFT and stays at <b>0.29</b> during subsequent RL, compared with <b>1.23</b> for direct RL. Lower entropy suggests less room to explore alternative answers. This finding is specific to our teacher and training setup.</p>
@@ -388,10 +426,13 @@
     <p>Some SFT responses offered several conflicting readings. One might match the reference even when another contradicts the picture. A rubric that rewards detail may favor such answers, which could help explain the higher open-response scores.</p>
     <details class="more"><summary>Where does uncertainty appear in the response?</summary>
         <p>In these 7B examples, token entropy peaks around words that change the direction of an argument, including “but” and “therefore”. Token entropy within one answer is distinct from the training curves above.</p>
-        <figure>
-<a class="enlarge" href="assets/Visualization_of_token_entropy_full.webp" aria-label="Open full-size figure. Examples of token-level entropy during visual interpretation.">
-<img loading="lazy" decoding="async" width="1800" height="1440" src="assets/Visualization_of_token_entropy.webp" alt="Examples of token-level entropy during visual interpretation."></a>
-<figcaption>Token-level examples · <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=25">Fig. 8 ↗</a></figcaption></figure>
+        <figure class="diagram">
+        <a class="enlarge" href="assets/MetaphorStar-Fig8.png?v=5" aria-label="Open Figure 8 at full resolution">
+            <img loading="lazy" decoding="async" width="2304" height="2043" src="assets/Visualization_of_token_entropy.webp?v=5" alt="The three original MetaphorStar-7B token maps, with separate entropy scales for true–false, multiple-choice and open responses.">
+        </a>
+        <figcaption>Each panel uses its own entropy scale. Red marks high uncertainty within that response. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=25">Fig. 8 ↗</a></figcaption>
+        <div class="figure-links"><a href="assets/MetaphorStar-Fig8.pdf">PDF</a><a href="assets/MetaphorStar-Fig8.png?v=5" download="MetaphorStar-Fig8.png">4K PNG ↓</a><a href="figures.html#fig8">All figures &amp; tables →</a></div>
+    </figure>
     </details>
     <h3>Ablations and controls</h3>
     <details class="more" id="fig-data-scaling"><summary>Training set size and reward weight</summary>
@@ -404,26 +445,34 @@
 <tr><th scope="row">Full</th><td>13,607</td><td>84%</td><td>74%</td><td>3.48</td></tr>
 </tbody></table>
         <p>Giving accuracy 30% of the reward yields 66% TFQ and 64% MCQ. The default 50% yields 70% and 74%. Without the format reward, the outputs could no longer be parsed reliably.</p>
-        <p class="links"><a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Table 8 ↗</a><a class="download" href="results/data-scaling.csv" download>Download CSV <span aria-hidden="true">↓</span></a></p>
+        <p class="links"><a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Table 8 ↗</a><a href="figures.html#tab8">Reward weights</a><a class="download" href="results/data-scaling.csv" download>Download CSV <span aria-hidden="true">↓</span></a></p>
     </details>
     <details class="more"><summary>True–false vs. multiple-choice rewards</summary>
         <p>At 75 updates on the same 100 images, the six-option reward gives 40.4% strict accuracy on the 1,236-entry pool and 40% MCQ on the 50-item test. The true–false reward gives 71.9% and 74%. Each proposition checks a separate part of the interpretation. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=10">Table 10 ↗</a></p>
     </details>
     <details class="more" id="fig-arch-study"><summary>Other backbones</summary>
         <p>Qwen3-VL-8B improves from 44% to 74% on TFQ and from 62% to 78% on MCQ. LLaVA-1.5-7B improves from 16% to 34% on MCQ. Its TFQ change from 0% to 6% is statistically inconclusive (p = 0.25). <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=9">Section 6.4 ↗</a></p>
+        <figure class="diagram">
+        <a class="enlarge" href="assets/Different_Architecture.png?v=5" aria-label="Open Figure 7 at full resolution">
+            <img loading="lazy" decoding="async" width="2112" height="1107" src="assets/Different_Architecture.webp?v=5" alt="Paired scores for five backbones before and after training. Dashed lines show the highest of 32 baseline scores in each format.">
+        </a>
+        <figcaption>The dashed line marks the best of 32 baselines separately for each task. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=24">Fig. 7 ↗</a></figcaption>
+        <div class="figure-links"><a href="assets/MetaphorStar-Fig7.pdf">PDF</a><a href="assets/Different_Architecture.png?v=5" download="MetaphorStar-Fig7.png">4K PNG ↓</a><a href="figures.html#fig7">All figures &amp; tables →</a></div>
+    </figure>
     </details>
     <details class="more"><summary>Prompt and image controls</summary>
         <p>On the 1,236-entry pool, giving the base 7B model the same reasoning prompt changes strict accuracy from 39.4% to 39.8%. Training without images reaches 50.4%, 21.5 points below the full recipe. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=19">Tables 15–16 ↗</a></p>
     </details>
-    <details class="more"><summary>Download high-resolution tables and figures</summary>
-        <p class="links"><a href="assets/TFQ_Data_Bench.png" download>Data splits ↓</a><a href="assets/Main_results.png" download>All 37 models ↓</a><a href="assets/General_results.png" download>Visual benchmarks ↓</a><a href="assets/Model_Scaling.png" download>Model scaling ↓</a><a href="assets/Data_Scaling.png" download>Data scaling ↓</a><a href="assets/Different_Architecture.png" download>Backbones ↓</a><a href="assets/Different_Training_Strategy.png" download>Training strategies ↓</a></p>
-    </details>
+    <div class="library">
+        <a href="figures.html">Browse all 8 figures and 21 tables →</a>
+        <a href="assets/MetaphorStar-Figures-and-Tables.pdf" download>Download the collection ↓</a>
+    </div>
     <div id="conclusion"><p>A fluent explanation can sound convincing even when it gets the ending of the comic wrong. Each true–false question points to a particular detail or inference we can check.</p></div>
 </section>
 <section id="citation">
     <p class="section-label">07 &nbsp; Citation</p>
 <h2>Cite MetaphorStar</h2>
-    <p class="links"><a href="https://openreview.net/forum?id=O2ZUx1KvnA">ICLR 2027 · OpenReview ↗</a><a href="https://openreview.net/pdf?id=O2ZUx1KvnA">Paper PDF ↗</a><a href="https://arxiv.org/abs/2602.10575">Earlier preprint ↗</a></p>
+    <p class="links"><a href="https://openreview.net/forum?id=O2ZUx1KvnA">ICLR 2027 · OpenReview ↗</a><a href="https://openreview.net/pdf?id=O2ZUx1KvnA">Paper PDF ↗</a><a href="figures.html">Figures &amp; tables</a><a href="https://arxiv.org/abs/2602.10575">Earlier preprint ↗</a></p>
     <div class="bib"><button id="copy" type="button">Copy BibTeX</button><pre id="bibtex">@inproceedings{zhang2027metaphorstar,
   title     = {{MetaphorStar}: Image Metaphor Understanding and Reasoning with End-to-End Visual Reinforcement Learning},
   author    = {Zhang, Chenhao and Niu, Yazhe and Li, Hongsheng},
