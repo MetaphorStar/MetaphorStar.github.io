@@ -45,20 +45,20 @@
         "url": "https://metaphorstar.github.io/",
         "sameAs": ["https://openreview.net/forum?id=O2ZUx1KvnA", "https://arxiv.org/abs/2602.10575"],
         "identifier": "arXiv:2602.10575",
-        "image": "https://metaphorstar.github.io/assets/og_image.jpg?v=5"
+        "image": "https://metaphorstar.github.io/assets/og_image.jpg?v=6"
     }
     </script>
 
     <!-- Open Graph -->
     <meta property="og:url" content="https://metaphorstar.github.io/" />
-    <meta property="og:image" content="https://metaphorstar.github.io/assets/og_image.jpg?v=5" />
+    <meta property="og:image" content="https://metaphorstar.github.io/assets/og_image.jpg?v=6" />
     <meta property="og:title" content="MetaphorStar | ICLR 2027" />
     <meta property="og:description" content="MetaphorStar trains vision-language models to interpret visual metaphors. With 984 true–false statements, the 7B model improves from 28% to 70% on MetaphorBench." />
 
     <!-- Twitter -->
     <meta name="twitter:url" content="https://metaphorstar.github.io/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://metaphorstar.github.io/assets/og_image.jpg?v=5" />
+    <meta name="twitter:image" content="https://metaphorstar.github.io/assets/og_image.jpg?v=6" />
     <meta name="twitter:title" content="MetaphorStar | ICLR 2027" />
     <meta name="twitter:description" content="MetaphorStar trains vision-language models to interpret visual metaphors. With 984 true–false statements, the 7B model improves from 28% to 70% on MetaphorBench." />
 
@@ -108,7 +108,7 @@
 <section id="motivation">
     <p class="section-label">01 &nbsp; Motivation</p>
 <h2>What changed after the kiss?</h2>
-    <p>A princess kisses a frog. If you know the fairy tale, you might expect a prince in the last panel. What does the drawing actually show, and what does the little red heart suggest?</p>
+    <p>A princess kisses a frog. In the fairy tale, we expect the frog to turn into a prince. Look at the last panel. Who actually changes?</p>
     <div class="example-switch">
         <div class="segment" data-switch="comic" role="group" aria-label="Explore the comic">
             <button type="button" data-option="paper" aria-pressed="true" aria-controls="fig-teaser">Figure 1</button>
@@ -116,8 +116,8 @@
         </div>
     </div>
     <figure class="diagram wide-art" id="fig-teaser" data-panel="comic" data-index="paper">
-        <a class="enlarge" href="assets/Teaser.png?v=5" aria-label="Open Figure 1 at full resolution">
-            <img loading="lazy" decoding="async" width="2112" height="1188" src="assets/MetaphorStar-Fig1.webp?v=5" alt="A princess kisses a frog that never turns into a prince. The four labeled claims test perception, implication and plausible misreadings of the heart in the final panel.">
+        <a class="enlarge" href="assets/Teaser.png?v=6" aria-label="Open Figure 1 at full resolution">
+            <img loading="lazy" decoding="async" width="2112" height="1188" src="assets/MetaphorStar-Fig1.webp?v=6" alt="A princess kisses a frog. The frog stays the same, but spots appear on her face. Four true–false questions test what changed and how the ending pokes fun at fairy-tale expectations.">
         </a>
         <figcaption>Comic © Rémi Lascault. Four original questions from two entries that share this image. <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=2">Fig. 1 ↗</a></figcaption>
 
@@ -131,18 +131,18 @@
             <p class="mini">Which claims fit the comic?</p>
             <details><summary>The frog turns into a prince.</summary><p><b class="false">False.</b> The last panel shows the same frog in her hands.</p></details>
             <details><summary>The kiss is a reference to The Frog Prince.</summary><p><b class="true">True.</b> The crown, the frog and the kiss all point to the familiar fairy tale.</p></details>
-            <details><summary>The princess is disappointed that the frog did not change.</summary><p><b class="false">False.</b> The heart above the pair suggests affection. The comic gives us no clear sign of disappointment.</p></details>
-            <details><summary>The princess can still love the frog without a transformation.</summary><p><b class="true">True.</b> The expected transformation never happens, yet the heart remains.</p></details>
+            <details><summary>The princess is disappointed that the frog did not change.</summary><p><b class="false">False.</b> The heart suggests affection. Nothing in the drawing clearly shows disappointment.</p></details>
+            <details><summary>The comic pokes fun at the gap between fairy tales and reality.</summary><p><b class="true">True.</b> We expect a prince. Instead, the frog stays the same and spots appear on the princess’s face.</p></details>
             <p class="note">Select a statement to reveal the evidence. Adapted from <a class="ref" href="https://openreview.net/pdf?id=O2ZUx1KvnA#page=26">Table 21 ↗</a></p>
         </div>
     </div>
-    <div class="figure-links"><a href="assets/MetaphorStar-Fig1.pdf">PDF</a><a href="assets/Teaser.png?v=5" download="MetaphorStar-Fig1.png">4K PNG ↓</a><a href="figures.html#tab21">All 18 statements</a><a href="figures.html#fig1">All figures &amp; tables →</a></div>
-    <p>A model can name the heart and still mistake affection for disappointment. A single score for a long explanation would hide that error. We test what the model sees and what it infers separately.</p>
+    <div class="figure-links"><a href="assets/MetaphorStar-Fig1.pdf">PDF</a><a href="assets/Teaser.png?v=6" download="MetaphorStar-Fig1.png">4K PNG ↓</a><a href="figures.html#tab21">All 18 statements</a><a href="figures.html#fig1">All figures &amp; tables →</a></div>
+    <p>A model might spot the frog and still miss the joke. The kiss changes the princess. That reversal is what makes the familiar story funny.</p>
 </section>
 <section id="method">
     <p class="section-label">02 &nbsp; Method</p>
 <h2>How MetaphorGRPO works</h2>
-    <p>The frog never changes. The heart suggests affection. The first statement checks what happened. The second asks what it meant. <strong>MetaphorQA</strong> pairs each image with true–false questions (TFQs) that test both kinds of reasoning.</p>
+    <p>“The frog turns into a prince” tests what a model sees. “The comic makes fun of fairy-tale expectations” tests what it infers. <strong>MetaphorQA</strong> pairs each image with true–false questions (TFQs) that test both kinds of reasoning.</p>
     <figure class="diagram method-figure" id="fig-method">
         <div class="method-steps segment" role="group" aria-label="Explore the method figure">
             <button type="button" aria-pressed="true" aria-controls="method-scroll">Data</button>

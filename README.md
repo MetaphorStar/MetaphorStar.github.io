@@ -8,7 +8,7 @@ Chenhao Zhang, Yazhe Niu and Hongsheng Li
 
 [Figures and tables](https://metaphorstar.github.io/figures.html) · [Download the complete collection](assets/MetaphorStar-Figures-and-Tables.pdf)
 
-[![The frog stays a frog. A heart above the pair suggests affection. Four true–false questions separate perception from interpretation. Comic by Rémi Lascault.](assets/Teaser.png)](assets/MetaphorStar-Fig1.pdf)
+[![A princess kisses a frog. The frog stays the same, but spots appear on her face. Four true–false questions test what changed and how the ending pokes fun at fairy-tale expectations. Comic by Rémi Lascault.](assets/Teaser.png)](assets/MetaphorStar-Fig1.pdf)
 
 [Figure 1 · PDF](assets/MetaphorStar-Fig1.pdf) · [4K PNG](assets/Teaser.png) · [All 18 statements](assets/tables/MetaphorStar-Table21.pdf) · [Try the questions](https://metaphorstar.github.io/#comic-quiz)
 
@@ -16,7 +16,7 @@ We turn a human interpretation of a picture into true–false claims about what 
 
 [![The MetaphorStar training loop, Qwen3-VL-8B before and after training, MMMU test results at 7B and 32B, and the 7B warmup study.](assets/MetaphorStar-Fig2.png)](assets/MetaphorStar-Fig2.pdf)
 
-[Rémi Lascault’s comic](assets/frog-prince.jpg) is the held-out example in Figure 1. The five sample answers illustrate the reward. **MetaphorBench-Lite** tests 50 entries. **High-Level Bench-EN** asks about those same entries using multiple choice and open responses. Of the 1,434 entries in the Full pool, [1,236 are held out](https://openreview.net/pdf?id=O2ZUx1KvnA#page=7) from Lite training.
+[Rémi Lascault’s comic](assets/frog-prince.jpg) is the held-out example in Figure 1. The [reference answer](https://github.com/MING-ZCH/Let-Androids-Dream-of-Electric-Sheep/blob/1605e7e6b8bad38920a6a60835a6a2f90cd2236c/evaluation/II-Bench.json#L1203-L1233) and [corresponding true–false item](https://huggingface.co/datasets/MING-ZCH/TFQ-Bench-Lite/viewer/default/test?row=400) both address the gap between fairy tales and reality. The five sample answers illustrate the reward. **MetaphorBench-Lite** tests 50 entries. **High-Level Bench-EN** asks about those same entries using multiple choice and open responses. Of the 1,434 entries in the Full pool, [1,236 are held out](https://openreview.net/pdf?id=O2ZUx1KvnA#page=7) from Lite training.
 
 On **Qwen3-VL-8B**, strict accuracy rises from **44% to 74%**. In a separate experiment with Qwen2.5-VL, **MMMU (test)** rises from 42.0 to 48.8 at 7B and from 33.6 to 49.8 at 32B. At 7B, the average gain is 3.1 points across ten visual reasoning scores and 0.3 across fourteen visual understanding scores. [Tables 5 and 6](https://openreview.net/pdf?id=O2ZUx1KvnA#page=6) give the full comparison.
 
