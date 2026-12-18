@@ -129,8 +129,6 @@ tbody tr:hover { background:#f0eef9 }
 .more { border-top:1px solid var(--line); margin-top:24px }
 .more+.more { margin-top:0; border-top:none }
 .more .links,.more figure { margin:16px 0 }
-#conclusion { background:var(--wash); padding:16px 22px; margin-top:30px; border-left:3px solid var(--violet) }
-#conclusion p { margin:0 }
 .bib { background:#201e40; padding:21px; border-radius:13px; margin-top:24px; color:white }
 #copy { float:right; margin:0 0 8px 12px; background:var(--amber); color:var(--ink); border-radius:8px; padding:7px 13px; font-size:14px; font-weight:650 }
 pre { font:14px/1.67 ui-monospace,Menlo,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; margin:0 }
@@ -222,7 +220,6 @@ footer .wrap { justify-content:space-between; flex-wrap:wrap; gap:12px; max-widt
     .bib { padding:15px }
     pre { font-size:12px }
     #copy { float:none; margin:0 0 12px }
-    #conclusion { padding:16px }
 }
 @media(max-width:370px) {
     .venue { font-size:10.5px; padding:.3em .46em }
@@ -332,9 +329,6 @@ tr.trained { background:#eaf6f0 }
 thead th { background-color:#f1edfc; background-image:repeating-linear-gradient(124deg,transparent 0 7px,#68519d0d 7px 8px) }
 .tight tr:nth-child(26) { background:var(--wash) }
 .tight tr:last-child { background:#eaf6f0 }
-.library { margin:26px 0; padding:16px 0; border-block:1px solid var(--line); display:flex; align-items:baseline; flex-wrap:wrap; gap:8px 22px; justify-content:space-between }
-.library a { font-size:15px; font-weight:600 }
-.library a:first-child { font:700 22px/1.25 var(--serif); color:var(--ink) }
 .wide-art { max-width:896px }
 #motivation .wide-art img { padding:4px }
 .more .diagram { margin-inline:auto }
@@ -355,9 +349,8 @@ thead th { background-color:#f1edfc; background-image:repeating-linear-gradient(
     .actions a { padding:8px 4px; font-size:14px }
     #motivation .figure-links { gap:8px 14px; font-size:13px }
     .questions summary { line-height:1.45 }
-    .library a:first-child { font-size:20px }
 }
 @media print {
     #motivation #fig-teaser { display:block !important }
-    #motivation #comic-quiz, .figure-links, .library, .example-switch { display:none !important }
+    #motivation #comic-quiz, .figure-links, .example-switch { display:none !important }
 }
